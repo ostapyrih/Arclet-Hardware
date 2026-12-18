@@ -61,7 +61,7 @@ Espressif board first. An AI-assisted design still needs a human read of the dat
 
 ## Open review items (found by the pre-order checks, not fixed)
 
-- **VDD_HP (1.2 V core) is still partly thin.** Of about 97 mm of track, 36 mm is now 0.3 mm and 14 mm is 0.2 mm; 23 mm stays 0.1 mm and 24 mm 0.15 mm (pin stubs and tight spots where wider tracks broke clearance). It has no copper pour. Add a pour or widen the remaining parts by hand in KiCad before ordering; the P4 core can draw hundreds of mA.
+- **VDD_HP (1.2 V core)**: 36 mm of the ≈97 mm of track is 0.3 mm, 14 mm is 0.2 mm, 47 mm stays 0.1-0.15 mm. A 4-piece F.Cu pour on /VDD_HP (about 87 mm2, x 72-91.5, y 29-46 around the P4 core pins and caps) now fills the free copper next to them. Not measured: check in KiCad that every VDD_HP pin and capacitor really touches the pour, and add more pour if a pin is still fed by a thin stub.
 - P4 decoupling distances (pad to nearest 100 nF): 2.3-4.5 mm on the 3V3 pins, 3.6-6.9 mm on VDD_HP, 5-9 mm on the VDDO rails. Espressif asks for caps "near" each pin; check on the layout.
 - Not verified against datasheets: TLV62569 pinout was checked (SOT23-5: EN1 GND2 SW3 VIN4 FB5, matches), 0.6 V feedback divider (499k/499k gives 1.2 V), C6 ADC2/Wi-Fi conflict for VBAT_SENSE and HW_ID, USB-C and microSD footprints.
 - Silkscreen: 178 silk-over-copper and 95 silk-overlap warnings, 2 silk clipped at the board edge. JLCPCB clips silk on pads; cosmetic.
