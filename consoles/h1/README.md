@@ -28,7 +28,7 @@ battery and standoffs are bought separately, about $40–65 per console.
 | Platform | Revision | Folder | Notes |
 | --- | --- | --- | --- |
 | `s3` (ESP32-S3) | r1 (in design) | [s3/](s3/) | `releases/` is empty until the first order |
-| `p4` (ESP32-P4 + C6 radio) | r1 (drawn, 8 pad connections unrouted) | [p4/](p4/) | bare P4 chip, display undecided; see [p4/docs/pinmap.md](p4/docs/pinmap.md) and [p4/docs/bringup.md](p4/docs/bringup.md); the other p4 docs and the case brief are not written yet |
+| `p4` (ESP32-P4 + C6 radio) | r1 (drawn and routed, not ordered) | [p4/](p4/) | bare P4 chip, display undecided; see [p4/docs/pinmap.md](p4/docs/pinmap.md) and [p4/docs/bringup.md](p4/docs/bringup.md) (other p4 docs and the case brief are not written yet) |
 
 ## Where to read
 

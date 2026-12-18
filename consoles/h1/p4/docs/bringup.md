@@ -40,6 +40,21 @@ other cut links in rev 1.
 ## Known open items
 
 - Display: connector J6 is still the S3 placeholder (SPI header). The display decision (OLED/AMOLED, MIPI) is open.
-- **Unrouted (8 connections, all at P4 pads):** AMP_SD (pin 6), I2S_LRCLK (13), C6_D2 (17), C6_CLK (19), LY (23), USB_DP (53), LCD_DC (61), LCD_RST (63). The autorouter could not escape these 0.35 mm pitch pads past the decoupling ring (DRC: 0 errors otherwise, schematic parity clean). Finish them by hand in KiCad, then run `tools/export_fab.py`; no fab pack has been exported for p4.
+- Routed with Freerouting after a hand-designed fan-out of every P4 pad (alternating via rows); DRC with schematic parity is clean, but nobody has reviewed the layout by eye yet. Review the 0.35 mm pitch breakout, the VDD_HP, SDIO and USB routes in KiCad before ordering.
 - ADC2 (GPIO49/50) carries VBAT_SENSE and HW_ID: confirm in the P4 TRM that ADC2 is free with Wi-Fi on the C6.
 - TLV62569 (U9) feedback and pin order were taken from its datasheet pin names; verify against the datasheet.
+
+## Order pack settings (JLCPCB)
+
+Rules used: track 0.1 mm minimum, clearance 0.125 mm, vias 0.45/0.2 mm (P4 fan-out vias 0.35/0.2 mm), 4 layers.
+JLCPCB lists 0.09 mm track/space for 4-layer boards and a 0.2 mm minimum via hole for multilayer; check the quote
+form's via option and run the JLCPCB DFM check on the Gerbers before paying. Via-in-pad is used under the P4
+exposed pad: choose the tented/filled via option or accept solder wicking.
+`tools/export_fab.py consoles/h1/p4` writes the pack to `fab/`; CPL rotations still need a look in the JLCPCB preview.
+
+## How this board was checked (and what that does not prove)
+
+ERC and DRC with schematic parity only prove the rules you enabled. They do not prove that a pin is wired to what the
+datasheet asks (an ERC accepts a reset pin tied to the wrong net). So `tools/check_p4.py` compares the P4 supply pins,
+decoupling, strapping, SDIO and flash chain against the Espressif checklist, and the firmware is validated on an
+Espressif board first. An AI-assisted design still needs a human read of the datasheets for the P4, C6 and TLV62569.
