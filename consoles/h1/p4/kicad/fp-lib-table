@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "arclet")(type "KiCad")(uri "${KIPRJMOD}/../../../../common/kicad/footprints/arclet.pretty")(options "")(descr "Shared Arclet footprints"))
+)

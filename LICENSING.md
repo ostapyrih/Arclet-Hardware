@@ -18,3 +18,9 @@ The firmware, [Arclet](https://github.com/ostapyrih/Arclet), is GPL-3.0 / MIT; i
 
 Parts use KiCad's standard libraries and 3D models by reference (not copied here). Datasheets and vendor drawings used as
 sources are not redistributed. Trademarks and part numbers belong to their owners.
+
+## Espressif symbols and footprints
+
+`common/kicad/symbols/arclet_esp.kicad_sym` (ESP32-P4X, ESP32-C6-MINI-1/U) and the `ESP32-P4` and `ESP32-C6-MINI-1`
+footprints in `arclet.pretty` come from [espressif/kicad-libraries](https://github.com/espressif/kicad-libraries)
+(CC BY-SA 4.0 with the library's design-use exception). Keep that attribution when copying them.

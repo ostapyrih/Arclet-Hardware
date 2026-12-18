@@ -1,0 +1,5 @@
+{
+  "project": "arclet_h1",
+  "skip_refs": "^(J3|J4|J6|TP\\d+|MH\\d+)$",
+  "names": {"C1121873": "Tactile switch TS-1187A", "C2286": "LED 0603 red"}
+}
