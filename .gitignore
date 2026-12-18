@@ -1,0 +1,16 @@
+.DS_Store
+
+# KiCad: local state, locks, autosaves, local history, MCP-server backups
+*.kicad_prl
+*.lck
+*-backups/
+.history/
+.mcp-backups/
+_autosave-*
+fp-info-cache
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*_drc_violations.json
+
+# Gerbers are shipped as gerbers.zip; the unpacked copy is generated
+consoles/*/*/fab/gerbers/
