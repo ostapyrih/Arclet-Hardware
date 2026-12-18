@@ -58,3 +58,11 @@ ERC and DRC with schematic parity only prove the rules you enabled. They do not 
 datasheet asks (an ERC accepts a reset pin tied to the wrong net). So `tools/check_p4.py` compares the P4 supply pins,
 decoupling, strapping, SDIO and flash chain against the Espressif checklist, and the firmware is validated on an
 Espressif board first. An AI-assisted design still needs a human read of the datasheets for the P4, C6 and TLV62569.
+
+## Open review items (found by the pre-order checks, not fixed)
+
+- **VDD_HP (1.2 V core) is routed with 0.1 mm tracks, about 97 mm in total.** It has no copper pour. Widen it or pour it in KiCad before ordering; the P4 core can draw hundreds of mA.
+- P4 decoupling distances (pad to nearest 100 nF): 2.3-4.5 mm on the 3V3 pins, 3.6-6.9 mm on VDD_HP, 5-9 mm on the VDDO rails. Espressif asks for caps "near" each pin; check on the layout.
+- Not verified against datasheets: TLV62569 pinout was checked (SOT23-5: EN1 GND2 SW3 VIN4 FB5, matches), 0.6 V feedback divider (499k/499k gives 1.2 V), C6 ADC2/Wi-Fi conflict for VBAT_SENSE and HW_ID, USB-C and microSD footprints.
+- Silkscreen: 178 silk-over-copper and 95 silk-overlap warnings, 2 silk clipped at the board edge. JLCPCB clips silk on pads; cosmetic.
+- `python3 tools/check_all.py consoles/h1/p4` runs ERC, DRC with parity, the unrouted count and `check_p4.py`.
