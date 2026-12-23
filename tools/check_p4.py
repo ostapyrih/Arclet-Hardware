@@ -43,7 +43,8 @@ for rail, (cnt, uf) in need.items():
     check(len(set(caps)) >= cnt and total >= uf, f"{rail}: {len(set(caps))} caps, {total:.1f} uF (need >= {cnt}, >= {uf} uF)")
 
 # 3. strapping GPIO34..38 (pins 65,66,68,69,70): only GPIO35 BOOT is used, with a pull-up
-check(pin_net.get(("U1", "66")) == "BOOT" and any(r == "R50" for r, _ in nets.get("BOOT", [])), "GPIO35 (BOOT) has pull-up R50 and button")
+check(pin_net.get(("U1", "66")) == "BOOT" and any(r == "R50" for r, _ in nets.get("BOOT", [])), "GPIO35 (BOOT) has pull-up R50")
+check(pin_net.get(("SW4", "1")) == "BOOT", "HOME button is on GPIO35: held during a reset it starts the download mode")
 check(pin_net.get(("U1", "65"), "").startswith("unconnected"), "GPIO34 left unused")
 
 
@@ -92,7 +93,25 @@ for d, n in (("D1", "CHG_N"), ("D2", "PGOOD_N")):
 # 8. C6 stays off unless the P4 drives its enable
 check(pulled("C6_EN", "GND"), "C6_EN pulled low")
 
-# 9. nets with a single pin (floating stubs), ignoring declared no-connects
+check(pin_net.get(("U1", "10")) == "C6_EN", "C6_EN on GPIO9, an LP pin that can hold its level in deep sleep")
+
+# 9. power button: wakes the P4 (GPIO0..15 are LP pins), and a long press resets it through U13
+check(pin_net.get(("SW3", "1")) == "POWER" and pin_net.get(("U1", "2")) == "POWER", "POWER button on GPIO2 (LP pin, can wake from deep sleep)")
+check({p: pin_net.get(("U13", p)) for p in ("1", "3")} == {"1": "EN", "3": "POWER"}, "long-press reset: U13 PB1 on POWER, RST on EN")
+
+# 10. the charger reads a thermistor on the battery, not a fixed resistor
+check(pin_net.get(("TH1", "1")) == "TS" and not any(r.startswith("R") for r, _ in nets.get("TS", [])), "charger TS goes to the thermistor pads only")
+
+# 11. Joy-Con 2 stick flex: 1 = X, 2 = supply, 3 = GND, 4 = switch, 5 = Y (each stick is mounted turned)
+for j, s in (("J3", "L"), ("J4", "R")):
+    want = {"1": s + "Y_RAW", "2": "STICK_VCC", "3": "GND", "4": s + "SW", "5": s + "X_RAW"}
+    check({p: pin_net.get((j, p)) for p in want} == want, f"{j}: stick flex pins")
+
+# 12. face buttons: A bottom, B right, X left, Y top
+for sw, n in (("SW10", "BTN_A"), ("SW9", "BTN_B"), ("SW12", "BTN_X"), ("SW11", "BTN_Y")):
+    check(pin_net.get((sw, "1")) == n, f"{sw} is {n}")
+
+# 13. nets with a single pin (floating stubs), ignoring declared no-connects
 single = [n for n, nodes in nets.items() if len(nodes) == 1 and not n.startswith("unconnected")]
 check(not single, f"no single-pin nets {single if single else ''}")
 print(f"\n{len(fails)} failed")

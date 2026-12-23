@@ -28,9 +28,9 @@ Use a bench supply limited to 100 mA, then raise it. Measure with the board unpo
 | 3 | +3V3 (TP1) | 3.3 V, idle < 50 mA |
 | 4 | VDD_HP (probe C47) | about 1.2 V (feedback divider is 499 k / 499 k on a 0.6 V reference; verify against the P4 datasheet) |
 | 5 | 40 MHz crystal (Y1) | oscillates, no more than +-10 ppm |
-| 6 | UART0 (TP3/TP4) after pressing BOOT+RST | ROM boot message on 115200 |
+| 6 | UART0 (TP3/TP4) after a reset with HOME held (tap RST, or hold POWER for 6-9 s) | ROM download message on 115200 |
 | 7 | flash and boot a hello-world | PSRAM size reported, flash ID W25Q128 |
-| 8 | C6 over its own UART pads (TP7..TP10); drive GPIO54 high from the P4 or tie C6_EN to 3.3 V first | flash the ESP-Hosted slave firmware |
+| 8 | C6 over its own UART pads (TP7..TP10); drive GPIO9 high from the P4 or tie C6_EN to 3.3 V first | flash the ESP-Hosted slave firmware |
 | 9 | Wi-Fi scan from the P4 | networks found over SDIO |
 | 10 | USB High-Speed: raise GPIO27, start a TinyUSB device on the HS port | the PC lists a 480 Mbit/s device; with GPIO27 low Serial/JTAG is back |
 | 11 | microSD, speakers, sticks, buttons, fuel gauge | one at a time |
@@ -41,13 +41,18 @@ other cut links in rev 1.
 ## Known open items
 
 - Display: connector J6 is still the S3 placeholder (SPI header). The display decision (OLED/AMOLED, MIPI) is open.
-- USB High-Speed: the pair is about 60 mm long, 0.25 mm wide with a 0.15 mm gap (0.2/0.15 mm between U12 and the P4),
+- USB High-Speed: the pair is about 53 mm long, 0.25 mm wide with a 0.15 mm gap (0.2/0.15 mm between U12 and the P4),
   sized for 90 Ω over an assumed 0.21 mm prepreg. Order with impedance control and have JLCPCB confirm the stack-up.
 - USB is a device port only. Host mode (flash drives, pads plugged into the console) needs a 5 V source on VBUS and
   CC role control, which this board does not have.
 - 3.3 V budget: TPS63001 gives about 0.8 A when the battery is below 3.3 V. Measure P4 + Wi-Fi + display + SD together.
 - The amplifiers can deliver about 1 W into 0.5 W speakers: limit the volume in firmware.
-- The stick supply voltage (3.3 V) is unconfirmed: test one stick on a current-limited supply first.
+- The sticks are Joy-Con 2 Hall modules. Their pinout comes from one forum post, and 3.3 V is unconfirmed: test one
+  stick on a current-limited supply first. First-generation Joy-Con sticks have another pin order and must not be used.
+- The charger needs the thermistor TH1 (103AT-2, 10 k) glued to the battery and soldered to its pads. Without it charging does not start.
+- POWER only sleeps and wakes the board; sleep has to be written in firmware. U13 resets the board after 6-9 s of holding POWER.
+- microSD lines are 56-71 mm long with 2-4 vias: start the card at a low clock and raise it only after testing.
+- RST (SW2) stands at the top edge right of the radio. The case for this board is not designed; S3 case parts may not fit.
 - Footprint of the speakers was drawn from a drawing (±0.5 mm).
 
 ## Order pack settings (JLCPCB)
@@ -70,9 +75,9 @@ Espressif board first. An AI-assisted design still needs a human read of the dat
 ## Open review items
 
 - Copper resistance, computed from the layout (planes and pours included, not measured): VBUS to charger 4 mΩ, battery to
-  charger and VSYS to the 3.3 V converter under 1 mΩ, 3.3 V to the P4 4 mΩ, VDD_HP to the P4 core pins 3-6 mΩ,
-  VSYS to each amplifier about 105 mΩ.
+  charger and VSYS to the 3.3 V converter under 1 mΩ, battery to the fuel gauge 4 mΩ, 3.3 V to the P4 4 mΩ, VDD_HP to the P4 core pins 3-6 mΩ,
+  VSYS to the amplifiers about 100 and 120 mΩ.
 - P4 decoupling distances: Espressif asks for caps "near" each pin; most are 2-7 mm away because of the fan-out.
-- Silkscreen: 178 silk-over-copper and 95 silk-overlap warnings, 2 silk clipped at the board edge. JLCPCB clips silk on pads; cosmetic.
+- Silkscreen: 164 silk-over-copper and 103 silk-overlap warnings, 4 silk clipped at the board edge. JLCPCB clips silk on pads; cosmetic.
 - `python3 tools/check_all.py consoles/h1/p4` runs ERC, DRC with parity, parts-outside-outline, the unrouted count and `check_p4.py`.
 - `python3 tools/tests/gym.py consoles/h1/p4` checks the checks: it damages a copy of the board 13 ways (deleted track, short, thin track, tiny via, overlapping or off-board parts, missing part, truncated file, removed decoupling, renamed power net, removed pull-ups, removed PWR_FLAGs) and requires each to fail. It found two blind spots (a part off the board, and a part missing from the board) and both are fixed. It cannot find faults nobody thought of, and its baseline is our own board.
