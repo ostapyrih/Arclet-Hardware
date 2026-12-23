@@ -20,7 +20,7 @@ schematics, PCB layouts, order packs, case briefs and, later, cartridges.
 ![H1 S3 board](docs/images/h1-s3-board.png)
 
 These are renders, not photos. Some parts have no 3D model and are drawn as simple blocks, and the sticks are
-left out of the board picture. More in [consoles/h1](consoles/h1/README.md).
+left out of the board picture; the display is soldered straight into its row of 14 holes. More in [consoles/h1](consoles/h1/README.md).
 
 ## What is where
 

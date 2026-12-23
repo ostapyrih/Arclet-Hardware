@@ -13,5 +13,9 @@ part "Display" {
   // Pins trimmed just under the board
   sketch trim_plan on xy(-8) { pins = rect(6, 40, center: [34, 43]) }
   trimmed_pins = cut(trim_plan, depth: 5.2, from: -5.2)
+  // The picture area, only so it shows
+  sketch picture_plan on xy(7.3) { picture = rect(57.6, 43.2, center: [80.25, 43]) }
+  picture = cut(picture_plan, depth: 0.02, from: -0.02)
+  color picture.floor "#0d1013"
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -1,0 +1,20 @@
+partdown 2
+part "Screen frame" {
+  material "PETG"
+  made by print(walls: 3, infill: 100)
+  or made by print(process: "MJF"), material "PA12"
+  color "#303336"
+  param screen_gap: length = 0.1 in 0..0.8 "Gap to the screen"
+  // Goes into the seat in the top shell from outside, flush with the face; no glass
+  sketch plan on xy(7.8) { outline = rect(78.6, 56.6, center: [80.2, 43], corner: 4.8) }
+  plate = extrude(plan, 1)
+  // Rim that reaches down to the screen's own border, so no gap shows
+  sketch rim_plan on xy(7.8) { rim = rect(68.2, 50.2, center: [77.55, 43], corner: 0.6) }
+  rim = extrude(rim_plan, 0.4 - screen_gap, down: true)
+  // Window: the picture is 57.6 x 43.2, with 0.7 to spare all round for a screen soldered a little off
+  sketch window_plan on plate.top { window = rect(59, 44.6, center: [80.25, 43], corner: 0.8) }
+  window = cut(window_plan)
+  window_bevel = chamfer(edges(window, plate.top), 0.9)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.top, at: [0, 0])
+}

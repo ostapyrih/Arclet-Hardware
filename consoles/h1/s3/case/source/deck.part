@@ -50,16 +50,16 @@ part "Top shell" {
   sketch pin_plan on xy(4.6) { bores = repeat(circle(d: 2), at: [[26, 87], [134, 87]]) }
   pin_holes = cut(pin_plan, depth: 3.4, from: -3.4)
 
-  // Shallow seat for the glass, open over the screen itself
-  sketch glass_plan on lid.top { glass = rect(79, 57, center: [80.2, 43], corner: 5) }
-  glass_seat = cut(glass_plan, depth: 1)
+  // Shallow seat for the screen frame, open over the screen itself
+  sketch seat_plan on lid.top { seat = rect(79, 57, center: [80.2, 43], corner: 5) }
+  frame_seat = cut(seat_plan, depth: 1)
   sketch screen_plan on xy { screen = rect(68.8, 50.8, center: [77.55, 43]) }
   screen_opening = cut(screen_plan, depth: height, from: -height)
   sketch screen_insert_plan on xy { bores = repeat(circle(d: insert_d), at: [[38.97, 65], [38.97, 21], [114.97, 65], [114.97, 21]]) }
   screen_insert_holes = cut(screen_insert_plan, depth: 7.75, from: -7.75)
-  // why: under the glass only 0.05 mm would be left over the right pair, so those go through and the glass hides them
-  sketch under_glass_plan on xy { bores = repeat(circle(d: insert_d), at: [[114.97, 65], [114.97, 21]]) }
-  under_glass_holes = cut(under_glass_plan, depth: 7.9, from: -7.9)
+  // why: under the seat only 0.05 mm would be left over the right pair, so those go through and the frame hides them
+  sketch under_frame_plan on xy { bores = repeat(circle(d: insert_d), at: [[114.97, 65], [114.97, 21]]) }
+  under_frame_holes = cut(under_frame_plan, depth: 7.9, from: -7.9)
   // Openings for the dark stick rings, which go in from inside, so nothing overhangs in print
   stick_openings = hole(lid.top, at: [[20, 69.4], [140, 38]], d: 24.6)
   // Buttons
