@@ -14058,7 +14058,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "A"
+		(property "Value" "B"
 			(at 302.26 54.61 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14147,7 +14147,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "B"
+		(property "Value" "A"
 			(at 322.58 54.61 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14236,7 +14236,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "X"
+		(property "Value" "Y"
 			(at 342.9 54.61 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14325,7 +14325,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Y"
+		(property "Value" "X"
 			(at 361.95 54.61 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15296,7 +15296,7 @@
 		)
 		(uuid "958de59d-df0d-434c-bf04-5d9c91def429")
 	)
-	(label "BTN_A"
+	(label "BTN_B"
 		(at 149.86 219.71 0)
 		(effects
 			(font
@@ -15306,7 +15306,7 @@
 		)
 		(uuid "5df5cb9c-3212-4ee1-8528-4370635e3c0a")
 	)
-	(label "BTN_B"
+	(label "BTN_A"
 		(at 149.86 222.25 0)
 		(effects
 			(font
@@ -15316,7 +15316,7 @@
 		)
 		(uuid "9de00d7a-a7c9-48fb-a298-8789717d400c")
 	)
-	(label "BTN_X"
+	(label "BTN_Y"
 		(at 149.86 224.79 0)
 		(effects
 			(font
@@ -15326,7 +15326,7 @@
 		)
 		(uuid "01d64ed0-0a10-4a0d-8268-3c936a27362a")
 	)
-	(label "BTN_Y"
+	(label "BTN_X"
 		(at 149.86 227.33 0)
 		(effects
 			(font
@@ -15566,7 +15566,7 @@
 		)
 		(uuid "2c073faf-e303-468c-8058-5c7e9ffa3ce8")
 	)
-	(label "BTN_A"
+	(label "BTN_B"
 		(at 299.72 62.23 270)
 		(effects
 			(font
@@ -15586,7 +15586,7 @@
 		)
 		(uuid "280a262d-7dbc-4c4a-b824-0e33089a9d35")
 	)
-	(label "BTN_B"
+	(label "BTN_A"
 		(at 320.04 62.23 270)
 		(effects
 			(font
@@ -15606,7 +15606,7 @@
 		)
 		(uuid "986923ca-7897-4459-a5dc-0befd7295d5d")
 	)
-	(label "BTN_X"
+	(label "BTN_Y"
 		(at 340.36 62.23 270)
 		(effects
 			(font
@@ -15626,7 +15626,7 @@
 		)
 		(uuid "e9aef9f5-f9b4-41c1-af3a-6218ff093845")
 	)
-	(label "BTN_Y"
+	(label "BTN_X"
 		(at 359.41 62.23 270)
 		(effects
 			(font
