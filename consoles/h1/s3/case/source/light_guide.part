@@ -1,0 +1,10 @@
+partdown 2
+part "Light guide" {
+  material "PETG"
+  color "#eef4f4"
+  bought
+  designation "Clear filament 1.75 mm, 3.4 mm long"
+  sketch plan on xz(-88.6) { rod = circle(d: 1.75, center: [0, 1.6]) }
+  rod = extrude(plan, 3.4, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

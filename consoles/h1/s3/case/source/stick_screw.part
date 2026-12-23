@@ -1,0 +1,13 @@
+partdown 2
+part "Stick screw M1.6" {
+  material "304 stainless"
+  color "#b8bcc0"
+  bought
+  designation "M1.6 x 6 pan head screw"
+  // Head on the stick's ear
+  sketch head_plan on xy(2.45) { head = circle(d: 3) }
+  head = extrude(head_plan, 0.9)
+  sketch core_plan on xy(2.55) { core = circle(d: 1.5) }
+  shank = extrude(core_plan, 6.1, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

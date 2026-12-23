@@ -1,0 +1,10 @@
+partdown 2
+part "Board S3" {
+  material "FR4" (density: 0.00185 g/mm3)
+  color "#33413c"
+  bought
+  designation "Arclet H1 S3 PCB, assembled"
+  // The real board from KiCad, with the makers' 3D models of its parts on it
+  board = import("board_s3_v6.step", origin: [0, -90, 1.6])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

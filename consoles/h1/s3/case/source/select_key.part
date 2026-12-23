@@ -1,0 +1,22 @@
+partdown 2
+part "Minus key" {
+  material "PETG"
+  made by print(walls: 3, infill: 25)
+  or made by print(process: "MJF"), material "PA12"
+  color "#303336"
+  param d: length = 5.5 in 4..12 "Key diameter"
+  param top: length = 9.5 in 9.2..13 "Height above the board"
+  sketch cap_plan on xy(4.6) { cap = circle(d: d) }
+  cap = extrude(cap_plan, top - 4.6)
+  soft_top = fillet(edges(cap.top, cap.sides), 0.6)
+  // Collar under the top shell keeps the key in
+  sketch collar_plan on xy(4.6) { collar = circle(d: d + 1.8) }
+  collar = extrude(collar_plan, 1.9)
+  // Stem that rests just above the switch
+  sketch stem_plan on xy(1.8) { stem = circle(d: 3.8) }
+  stem = extrude(stem_plan, 3.30)
+  sketch sign_plan on cap.top { minus = rect(2.8, 0.7) }
+  sign = cut(sign_plan, depth: 0.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(cap.top, at: [0, 0])
+}

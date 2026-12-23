@@ -1,0 +1,16 @@
+partdown 2
+part "Power key" {
+  material "PETG"
+  made by print(walls: 3, infill: 25)
+  or made by print(process: "MJF"), material "PA12"
+  color "#ee7a33"
+  // A slim pill, the opening's own outline less 0.25 all round; its face lies 0.4 below the wall
+  sketch face_plan on xz(-90.6) { face = slot(from: [118.1, 1.6], to: [125.1, 1.6], width: 3) }
+  face = extrude(face_plan, 1.2, down: true)
+  soft_face = fillet(edges(face.back, face.sides), 0.3)
+  // Flange that keeps it inside. Its lower edge leans on the wall, so a press anywhere reaches the switch
+  sketch flange_plan on xz(-90.35) { flange = rect(12.2, 4.6, center: [121.6, 1.6], corner: 1.2) }
+  flange = extrude(flange_plan, 0.55, down: true)
+  frame print_bed = place(flange.top, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

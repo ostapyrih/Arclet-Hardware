@@ -1,0 +1,12 @@
+partdown 2
+part "Rubber strip" {
+  material "TPU"
+  made by print(walls: 3, infill: 40)
+  color "#303336"
+  // Glued over the four middle screws; keeps the console from sliding
+  sketch plan on xy { strip = slot(from: [0, -24], to: [0, 24], width: 8.6) }
+  strip = extrude(plan, 1.3)
+  soft = chamfer(edges(strip.bottom, strip.sides), 0.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(strip.top, at: [0, 0])
+}

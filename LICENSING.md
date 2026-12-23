@@ -17,7 +17,8 @@ The firmware, [Arclet](https://github.com/ostapyrih/Arclet), is GPL-3.0 / MIT; i
 [LICENSING.md](https://github.com/ostapyrih/Arclet/blob/main/LICENSING.md) lists the split.
 
 Parts use KiCad's standard libraries and 3D models by reference (not copied here). Datasheets and vendor drawings used as
-sources are not redistributed. Trademarks and part numbers belong to their owners.
+sources are not redistributed. The pictures in `docs/images/` also show vendor part models; the models themselves are not
+included, and the H1 S3 case source names the ones it needs. Trademarks and part numbers belong to their owners.
 
 ## Espressif symbols and footprints
 

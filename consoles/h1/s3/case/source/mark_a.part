@@ -1,0 +1,12 @@
+partdown 2
+part "Pixel A" {
+  material "PETG"
+  made by print(walls: 2, infill: 100)
+  or made by print(process: "MJF"), material "PA12"
+  color "#dcdad3"
+  // The Arclet mark from the boot screen, glued into the back; stands 0.2 proud
+  sketch mark_plan on xy(-9.4) { mark = rect(11.20, 2.82, center: [76.97, 52.80]) + rect(16.80, 2.82, center: [76.97, 50.00]) + rect(16.80, 2.82, center: [76.97, 47.20]) + rect(8.40, 2.82, center: [69.97, 44.40]) + rect(8.40, 2.82, center: [83.97, 44.40]) + rect(8.40, 2.82, center: [69.97, 41.60]) + rect(8.40, 2.82, center: [83.97, 41.60]) + rect(28.00, 2.82, center: [76.97, 38.80]) + rect(8.40, 2.82, center: [67.17, 36.00]) + rect(8.40, 2.82, center: [86.77, 36.00]) + rect(8.40, 2.82, center: [67.17, 33.20]) + rect(8.40, 2.82, center: [86.77, 33.20]) }
+  mark = extrude(mark_plan, 0.6)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(mark.start, at: [76.97, -43])
+}

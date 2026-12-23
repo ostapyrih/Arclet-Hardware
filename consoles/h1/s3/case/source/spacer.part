@@ -1,0 +1,15 @@
+partdown 2
+part "Display spacer" {
+  material "PETG"
+  made by print(walls: 3, infill: 25)
+  or made by print(process: "MJF"), material "PA12"
+  color "#dcdad3"
+  param length: length = 3.5 in 3.4..9 "Board to display"
+  sketch plan on xy { ring = circle(d: 5.4) - circle(d: 2.8) }
+  tube_body = extrude(plan, length)
+  // why: a resistor sits 2.1 from one screw; both sides of the foot are open, so the spacer fits either way round
+  sketch notch_plan on xy { notches = rect(2, 6, center: [2.3, 0]) + rect(2, 6, center: [-2.3, 0]) }
+  notches = cut(notch_plan, depth: 1.2, from: -1.2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(tube_body.top, at: [0, 0])
+}

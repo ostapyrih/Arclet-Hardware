@@ -1,0 +1,17 @@
+partdown 2
+part "Display" {
+  material "FR4" (density: 0.00185 g/mm3)
+  color "#3c4348"
+  bought
+  designation "HS280S010B 2.8 inch 320x240 module"
+  // The seller's own 3D model, turned so its pins meet J6. Its pins are soldered straight into the board
+  // rough: the seller's model leaves out whatever sits on the module's back, such as its card slot
+  body = import("display_module.step", origin: place(origin: [43, -75.05, -3.5], z: [0, 0, 1], x: [0, 1, 0]))
+  // why: its spare 4-pin header is left off, or it would hit the board
+  sketch spare_plan on xy(-4) { spare = rect(6, 14, center: [115, 43]) }
+  no_spare_header = cut(spare_plan, depth: 7.49, from: -7.49)
+  // Pins trimmed just under the board
+  sketch trim_plan on xy(-8) { pins = rect(6, 40, center: [34, 43]) }
+  trimmed_pins = cut(trim_plan, depth: 5.2, from: -5.2)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

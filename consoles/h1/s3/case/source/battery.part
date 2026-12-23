@@ -1,0 +1,11 @@
+partdown 2
+part "Battery" {
+  material "LiPo cell" (density: 0.0023 g/mm3)
+  color "#b9bec4"
+  bought
+  designation "LiPo pack, 4.5 x 58 x 66 mm with its protection board, JST-PH plug"
+  // rough: a common size, but no seller has been confirmed
+  sketch plan on xy(-2.6) { outline = rect(58, 66, center: [80, 35], corner: 2) }
+  cell = extrude(plan, 4.5, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 2
+part "Screw M2.5" {
+  material "304 stainless"
+  color "#b8bcc0"
+  bought
+  param length: length = 20 in 8..25 "Length"
+  designation "ISO 4762 M2.5 x {length}"
+  sketch head_plan on xy { head = circle(d: 4.5) - ngon(6, across: 2) }
+  head = extrude(head_plan, 2.5, down: true)
+  sketch core_plan on xy(-1.2) { core = circle(d: 2.5) }
+  shank = extrude(core_plan, length + 1.2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 2
+part "Hall stick" {
+  material "ABS"
+  color "#303336"
+  bought
+  designation "Joy-Con 2 style Hall stick, with cap and 5-way flex"
+  // Real model by Tschicki, bitbuilt.net; its base sits on the board
+  body = import("stick_flat.step", origin: [0, 0, -4.8])
+  // rough: the flex's last bit, which sits inside the board's connector, is left off
+  sketch flex_plan on xy(2) { tip = rect(20, 8, center: [-5, -19.6]) }
+  flex_tip = cut(flex_plan, depth: 2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,110 @@
+partdown 2
+part "Top shell" {
+  material "PETG"
+  made by print(walls: 4, infill: 25)
+  or made by print(process: "MJF"), material "PA12"
+  color "#dcdad3"
+  param height: length = 8.8 in 8.8..11 "Height above the board"
+  param face: length = 2 in 1.8..2.6 "Face thickness"
+  param key_gap: length = 0.3 in 0.2..0.6 "Gap round each button"
+  param insert_d: length = 3.6 in 3..4.2 "Hole for M2.5 inserts"
+  let inner = height - face
+
+  // One flat face with a soft edge, printed face down with no supports
+  sketch outline_plan on xy { outline = rect(171, 94.4, center: [80, 45], corner: 13.5) }
+  lid = extrude(outline_plan, height)
+  face_bevel = chamfer(edges(lid.top, lid.sides), 2.4)
+  soft_side = fillet(edges(face_bevel, lid.sides), 4)
+  // Fine shadow line between the halves
+  shadow_line = chamfer(edges(lid.bottom, lid.sides), 0.35)
+  // Skirt along the top edge: the seam runs lower there
+  sketch skirt_plan on xy(0.5) { skirt = rect(171, 94.4, center: [80, 45], corner: 13.5) & rect(103.6, 6, center: [80, 93.3]) }
+  skirt = extrude(skirt_plan, 2.3, down: true)
+  skirt_shadow = chamfer(edges(skirt.bottom, skirt.sides), 0.35)
+  sketch cavity_plan on xy(-3) { cavity = rect(167.2, 90.6, center: [80, 45], corner: 11.6) - (rect(24.3, 20.2, center: [5.15, 89.9]) + rect(24.3, 20.2, center: [154.85, 89.9]) - rect(157, 86.6, center: [80, 45], corner: 4)) }
+  cavity = cut(cavity_plan, depth: inner + 3, from: -inner - 3)
+  cavity_roof = chamfer(edges(cavity.start, cavity.walls), 1.2)
+  // Rabbet for the bottom shell's tongue
+  sketch rabbet_plan on xy { ring = rect(169.2, 92.6, center: [80, 45], corner: 12.6) }
+  rabbet = cut(rabbet_plan, depth: 1.7, from: -1.7)
+  sketch low_rabbet_plan on xy(-1.8) { low_ring = rect(169.2, 92.6, center: [80, 45], corner: 12.6) & rect(103.6, 6, center: [80, 91]) }
+  low_rabbet = cut(low_rabbet_plan, depth: 1.2, from: -1.2)
+
+  // Posts for the three outer screws, and four that hold the screen down
+  sketch post_plan on xy(0.1) { posts = repeat(circle(d: 6.8), at: [[4, 54], [4, 16], [156, 48]]) }
+  posts = extrude(post_plan, inner + 0.5)
+  sketch screen_post_plan on xy(4.75) { posts = repeat(circle(d: 6), at: [[38.97, 65], [38.97, 21], [114.97, 65], [114.97, 21]]) }
+  screen_posts = extrude(screen_post_plan, inner - 4.25)
+  sketch insert_plan on xy { bores = repeat(circle(d: insert_d), at: [[4, 54], [4, 16], [156, 48]]) }
+  insert_holes = cut(insert_plan, depth: 5, from: -5)
+  // Rings that lead the speakers' sound to the slots
+  sketch ring_plan on xy(4.3) { rings = repeat(circle(d: 14.6) - circle(d: 12.2), at: [[17.5, 9.85], [149, 9.85]]) }
+  rings = extrude(ring_plan, inner - 3.9)
+
+  // Square corner behind the inner wall, for the key's lip
+  sketch lip_plan on xy(5) { lips = repeat(rect(5.6, 3), at: [[15.4, 86.8], [144.6, 86.8]]) + repeat(rect(11.4, 7.4), at: [[23.2, 86.5], [136.8, 86.5]]) }
+  lip_rooms = cut(lip_plan, depth: inner - 5, from: 5 - inner)
+  // Bosses that hold the upper hinge pins
+  sketch boss_plan on xy(4.6) { bosses = repeat(circle(d: 4.2), at: [[26, 87], [134, 87]]) }
+  bosses = extrude(boss_plan, inner - 4)
+  sketch pin_plan on xy(4.6) { bores = repeat(circle(d: 2), at: [[26, 87], [134, 87]]) }
+  pin_holes = cut(pin_plan, depth: 3.4, from: -3.4)
+
+  // Shallow seat for the glass, open over the screen itself
+  sketch glass_plan on lid.top { glass = rect(79, 57, center: [80.2, 43], corner: 5) }
+  glass_seat = cut(glass_plan, depth: 1)
+  sketch screen_plan on xy { screen = rect(68.8, 50.8, center: [77.55, 43]) }
+  screen_opening = cut(screen_plan, depth: height, from: -height)
+  sketch screen_insert_plan on xy { bores = repeat(circle(d: insert_d), at: [[38.97, 65], [38.97, 21], [114.97, 65], [114.97, 21]]) }
+  screen_insert_holes = cut(screen_insert_plan, depth: 7.75, from: -7.75)
+  // why: under the glass only 0.05 mm would be left over the right pair, so those go through and the glass hides them
+  sketch under_glass_plan on xy { bores = repeat(circle(d: insert_d), at: [[114.97, 65], [114.97, 21]]) }
+  under_glass_holes = cut(under_glass_plan, depth: 7.9, from: -7.9)
+  // Openings for the dark stick rings, which go in from inside, so nothing overhangs in print
+  stick_openings = hole(lid.top, at: [[20, 69.4], [140, 38]], d: 24.6)
+  // Buttons
+  abxy = hole(lid.top, at: [[151, 68], [140, 58], [140, 78], [129, 68]], d: 9 + 2 * key_gap)
+  small_keys = hole(lid.top, at: [[31.5, 80.6], [128.5, 80.6]], d: 5.5 + 2 * key_gap)
+  home = hole(lid.top, at: [125, 23], d: 7 + 2 * key_gap)
+  sketch dpad_plan on lid.top { cross = rect(25 + 2 * key_gap, 8.5 + 2 * key_gap, center: [15, 40], corner: 1.5) + rect(8.5 + 2 * key_gap, 25 + 2 * key_gap, center: [15, 40], corner: 1.5) }
+  dpad_opening = cut(dpad_plan)
+  // Name centered under the screen
+  sketch name_plan on lid.top { words = text("ARCLET", height: 5, font: bold, at: [80.2, 4], align: center) }
+  name = cut(name_plan, depth: 0.5)
+  // Round speaker grilles, as wide as the rings behind them
+  sketch grille_plan on lid.top { grilles = repeat(slot(from: [0, -5.0], to: [0, 5.0], width: 1), at: [[17.5, 9.85], [149, 9.85]]) + repeat(slot(from: [0, -4.73], to: [0, 4.73], width: 1), at: [[19.2, 9.85], [15.8, 9.85], [150.7, 9.85], [147.3, 9.85]]) + repeat(slot(from: [0, -3.82], to: [0, 3.82], width: 1), at: [[20.9, 9.85], [14.1, 9.85], [152.4, 9.85], [145.6, 9.85]]) + repeat(slot(from: [0, -1.56], to: [0, 1.56], width: 1), at: [[22.6, 9.85], [12.4, 9.85], [154.1, 9.85], [143.9, 9.85]]) }
+  grilles = cut(grille_plan)
+
+  // Slot in the side for L1 and R1, with a lip left over it
+  sketch shoulder_plan on xy { rooms = (rect(36.2, 18.75, center: [10.1, 90.625]) + rect(36.2, 18.75, center: [149.9, 90.625]) - rect(160, 89.8, center: [80, 44.9], corner: 5)) }
+  shoulder_rooms = cut(shoulder_plan, depth: 6.4, from: -6.4)
+  // Room over the switches, under the inner wall
+  sketch switch_plan on xy { openings = repeat(rect(15, 7), at: [[11, 87.5], [149, 87.5]]) }
+  switch_rooms = cut(switch_plan, depth: 1.8, from: -1.8)
+
+  // USB mouth, close round the socket
+  sketch usb_plan on xz(-86) { mouth = rect(9.6, 3.7, center: [45.0, 1.6], corner: 1.8) }
+  usb_opening = cut(usb_plan, depth: 14)
+  // Inside, the wall is thinner so the socket comes close to the outer face
+  sketch usb_room_plan on xy(-1.8) { room = rect(9.8, 6, center: [45.0, 88.3]) }
+  usb_room = cut(usb_room_plan, depth: 5.5, from: -5.5)
+  // Slot for the card, room for its socket behind, and a thumb scoop
+  sketch socket_plan on xy { socket = rect(16.6, 3, center: [113.5, 0.4]) }
+  socket_room = cut(socket_plan, depth: 2.3, from: -2.3)
+  sketch card_plan on xz(-1) { slot_mouth = rect(12, 2.9, center: [113.5, 0.45], corner: 0.4) }
+  card_slot = cut(card_plan, depth: 6, from: -6)
+  sketch scoop_plan on xz(2.2) { scoop = ellipse(18, 5.6, center: [113.5, 0.6]) }
+  scoop = cut(scoop_plan, depth: 0.3)
+  // Power key: a pill opening like the USB one, with a softened rim, and a pocket inside for the flange
+  sketch power_plan on xz(-89) { pill = slot(from: [118.1, 1.6], to: [125.1, 1.6], width: 3.5) }
+  power_opening = cut(power_plan, depth: 5)
+  sketch rim_plan on xz(-91.9) { rim = slot(from: [118.1, 1.6], to: [125.1, 1.6], width: 4) }
+  power_rim = cut(rim_plan, depth: 2, from: -2)
+  sketch flange_plan on xy(-1.8) { pocket = rect(12.8, 1.7, center: [121.6, 90.15]) }
+  flange_pocket = cut(flange_plan, depth: 6, from: -6)
+  // Two equal holes for the light guides
+  sketch light_plan on xz(-86) { dots = repeat(circle(d: 1.85), at: [[109.4, 1.6], [112.8, 1.6]]) }
+  lights = cut(light_plan, depth: 8)
+  frame print_bed = place(lid.top, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

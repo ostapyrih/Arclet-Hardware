@@ -1,0 +1,36 @@
+partdown 2
+part "Trigger key L2 R2" {
+  material "PETG"
+  made by print(walls: 3, infill: 25)
+  or made by print(process: "MJF"), material "PA12"
+  color "#303336"
+  param side: count = 0 in 0..1 "0 left, 1 right"
+  let X = formula(x, is: x + side * (160 - 2 * x))
+  // Deeper key right behind the first one, 1.6 proud, following the same corner
+  sketch bar_plan on xy(0.45) { bar = rect(174.2, 97.6, center: [80, 45], corner: 15.1) & rect(34.2, 17, center: [X(10.5), 91]) - rect(161.2, 91.8, center: [80, 45], corner: 5.8) }
+  bar = extrude(bar_plan, 7.05, down: true)
+  soft_bottom = chamfer(edges(bar.bottom, bar.sides), 0.8)
+  // Arm under the board to the hinge
+  sketch arm_plan on xy(-2) { arm = circle(d: 7, center: [X(26), 87]) + rect(6.4, 5.4, center: [X(21.4), 88.7]) }
+  arm = extrude(arm_plan, 4.6, down: true)
+  // Lip behind the case's inner wall, so the key can't swing out
+  sketch lip_plan on xy(-2) { lip = rect(6, 1.9, center: [X(16.6), 87.05]) }
+  lip = extrude(lip_plan, 4.6, down: true)
+  // Nub in front of the switch
+  sketch nub_plan on xy(1.1) { nub = rect(2.4, 0.75, center: [X(8), 90.715]) }
+  nub = extrude(nub_plan, 3, down: true)
+  // Stop that meets the inner wall just after the click
+  sketch stop_plan on xy(-2.2) { stop = rect(2, 0.8, center: [X(4.5), 90.68]) }
+  stop = extrude(stop_plan, 4, down: true)
+  // Room for the upper key's nub
+  sketch pocket_plan on xy(0.45) { pocket = rect(3.8, 2.5, center: [X(14), 90.85]) }
+  pocket = cut(pocket_plan, depth: 0.6)
+  // Hinge: a 2 mm pin, with a seat for the boss in the case
+  sketch bore_plan on xy(-1) { bore = circle(d: 2.3, center: [X(26), 87]) }
+  bore = cut(bore_plan, depth: 6)
+  sketch seat_plan on xy(-5) { boss_seat = circle(d: 4.8, center: [X(26), 87]) }
+  boss_seat = cut(seat_plan, depth: 3)
+  frame hinge = place(origin: [X(26), 87, 0], z: [0, 0, 1 - 2 * side], x: [1, 0, 0])
+  frame print_bed = place(bar.bottom, at: [X(10), -90])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,17 @@
+partdown 2
+part "Stick ring" {
+  material "PETG"
+  made by print(walls: 3, infill: 100)
+  or made by print(process: "MJF"), material "PA12"
+  color "#303336"
+  // Goes in from inside, flush with the face; the dish leaves the stick its full tilt
+  sketch plan on xy(6.8) { ring = circle(d: 24.3) - circle(d: 21.4) }
+  ring = extrude(plan, 2)
+  // Flange glued to the inside of the face, cut away beside the small key
+  sketch flange_plan on xy(5.8) { flange = circle(d: 27.4) - circle(d: 21.4) - circle(d: 8.6, center: [-11.5, -11.2]) }
+  flange = extrude(flange_plan, 1.05)
+  sketch dish_plan on xy(7.8) { dish = circle(d: 23.4) }
+  dish = cut(dish_plan, depth: 1, from: -1, draft: 45deg)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(flange.start, at: [0, 0])
+}

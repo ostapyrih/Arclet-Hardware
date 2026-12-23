@@ -11,6 +11,17 @@ schematics, PCB layouts, order packs, case briefs and, later, cartridges.
 
 [Українською](README.uk.md)
 
+## How it looks
+
+| H1 S3 case, front | H1 S3 case, back |
+| --- | --- |
+| ![H1 S3 case, front](docs/images/h1-s3-case-front.png) | ![H1 S3 case, back](docs/images/h1-s3-case-back.png) |
+
+![H1 S3 board](docs/images/h1-s3-board.png)
+
+These are renders, not photos. Some parts have no 3D model and are drawn as simple blocks, and the sticks are
+left out of the board picture. More in [consoles/h1](consoles/h1/README.md).
+
 ## What is where
 
 ```
@@ -22,7 +33,7 @@ consoles/<model>/        one folder per console model
   <platform>/            one board design per platform (h1/s3 = ESP32-S3)
     kicad/               the KiCad project (head of the design)
     docs/                spec, pin map, schematic notes, parts, BOM, order checklist
-    case/                mechanical hand-off: board STEP, outlines, case brief
+    case/                the case: brief, board STEP, outlines, print files (`print/`), CAD source (`source/`)
     fab/                 generated JLCPCB pack (gerbers.zip, BOM, CPL)
     releases/<id>/       frozen copy of what was actually ordered
 cartridges/<type>/       cartridge designs (not started)
@@ -38,7 +49,7 @@ The reasoning (what counts as shared, what is a variant and what is a revision) 
 
 | Model | Platform | Revision | Status | Firmware profile |
 | --- | --- | --- | --- | --- |
-| [Arclet H1](consoles/h1/) | ESP32-S3 (`s3`) | r1 | designed, not ordered | `h1_s3_r1` |
+| [Arclet H1](consoles/h1/) | ESP32-S3 (`s3`) | r1 | board and case designed, not ordered or printed | `h1_s3_r1` |
 
 ## Working with it
 

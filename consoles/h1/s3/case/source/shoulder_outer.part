@@ -1,0 +1,39 @@
+partdown 2
+part "Shoulder key L1 R1" {
+  material "PETG"
+  made by print(walls: 3, infill: 25)
+  or made by print(process: "MJF"), material "PA12"
+  color "#dcdad3"
+  param side: count = 0 in 0..1 "0 left, 1 right"
+  let X = formula(x, is: x + side * (160 - 2 * x))
+  // Slim bar that follows the corner, 0.4 proud
+  sketch bar_plan on xy(0.85) { bar = rect(171.8, 95.2, center: [80, 45], corner: 13.9) & rect(34.2, 17, center: [X(10.5), 91]) - rect(161.2, 91.8, center: [80, 45], corner: 5.8) }
+  bar = extrude(bar_plan, 5.15)
+  soft_top = chamfer(edges(bar.top, bar.sides), 0.5)
+  // Arm over the board to the hinge
+  sketch arm_plan on xy(2) { arm = circle(d: 7, center: [X(26), 87]) + rect(6.4, 5.4, center: [X(21.4), 88.7]) }
+  arm = extrude(arm_plan, 4)
+  // Lip behind the case's inner wall, so the key can't swing out
+  sketch lip_plan on xy(2) { lip = rect(6, 1.9, center: [X(16.6), 87.05]) }
+  lip = extrude(lip_plan, 4)
+  // Foot just above the board, so the key stays on its pin
+  sketch foot_plan on xy(1.1) { foot = rect(4, 4, center: [X(21), 87.6]) }
+  foot = extrude(foot_plan, 2)
+  // Nub in front of the switch
+  sketch nub_plan on xy(0.2) { nub = rect(2.4, 1.1, center: [X(14), 90.89]) }
+  nub = extrude(nub_plan, 3)
+  // Stop that meets the inner wall just after the click
+  sketch stop_plan on xy(2.2) { stop = rect(2, 0.6, center: [X(4.5), 90.82]) }
+  stop = extrude(stop_plan, 3.4)
+  // Room for the lower key's nub
+  sketch pocket_plan on xy(0.85) { pocket = rect(3.8, 2.2, center: [X(8), 90.7]) }
+  pocket = cut(pocket_plan, depth: 0.6, from: -0.6)
+  // Hinge: a 2 mm pin, with a seat for the boss in the case
+  sketch bore_plan on xy(2) { bore = circle(d: 2.3, center: [X(26), 87]) }
+  bore = cut(bore_plan, depth: 5, from: -5)
+  sketch seat_plan on xy(4.4) { boss_seat = circle(d: 4.8, center: [X(26), 87]) }
+  boss_seat = cut(seat_plan, depth: 3, from: -3)
+  frame hinge = place(origin: [X(26), 87, 0], z: [0, 0, 1 - 2 * side], x: [1, 0, 0])
+  frame print_bed = place(bar.top, at: [X(10), 90])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,26 @@
+partdown 2
+part "D-pad" {
+  material "PETG"
+  made by print(walls: 3, infill: 25)
+  or made by print(process: "MJF"), material "PA12"
+  color "#303336"
+  param reach: length = 12.5 in 11..13 "Center to arm tip"
+  param arm: length = 8.5 in 7..10 "Arm width"
+  sketch cross_plan on xy(4.6) { cross = rect(2 * reach, arm, corner: 1.2) + rect(arm, 2 * reach, corner: 1.2) }
+  cross = extrude(cross_plan, 5.60)
+  soft_top = fillet(edges(cross.top, cross.sides), 0.8)
+  // Shallow dish for the thumb
+  dish = hole(cross.top, at: [0, 0], d: 5, depth: 0.4)
+  // Collar under the top shell
+  sketch collar_plan on xy(4.6) { collar = rect(2 * reach + 1.8, arm + 1.8, corner: 1.8) + rect(arm + 1.8, 2 * reach + 1.8, corner: 1.8) }
+  collar = extrude(collar_plan, 1.9)
+  // Four feet over the switches
+  sketch feet_plan on xy(1.8) { feet = repeat(circle(d: 3.6), at: [[9, 0], [-9, 0], [0, 9], [0, -9]]) }
+  feet = extrude(feet_plan, 3.30)
+  // Pivot in the middle, so only the pressed side goes down
+  sketch pivot_plan on xy(0.6) { pivot = circle(d: 4) }
+  pivot = extrude(pivot_plan, 4.60)
+  pivot_tip = chamfer(edges(pivot.start, pivot.sides), 1.2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(cross.top, at: [8, 0])
+}

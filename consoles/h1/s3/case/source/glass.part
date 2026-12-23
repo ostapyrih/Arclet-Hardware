@@ -1,0 +1,16 @@
+partdown 2
+part "Front glass" {
+  material "Acrylic" (density: 0.00118 g/mm3)
+  made by laser
+  color "#17191b"
+  param thick: length = 1 in 0.8..1.5 "Thickness"
+  // One flush panel over the screen, clear, with a black border painted on its back
+  sketch plan on xy(7.8) { outline = rect(78.6, 56.6, center: [80.2, 43], corner: 4.8) }
+  sheet = extrude(plan, thick)
+  color sheet.top "#17191b"
+  // The clear part over the picture
+  sketch picture_plan on sheet.top { picture = rect(57.6, 43.2, center: [80.2, 43]) }
+  picture = cut(picture_plan, depth: 0.02)
+  color picture.floor "#2b3a4a"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

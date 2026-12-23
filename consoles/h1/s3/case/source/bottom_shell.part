@@ -1,0 +1,81 @@
+partdown 2
+part "Bottom shell" {
+  material "PETG"
+  made by print(walls: 4, infill: 25)
+  or made by print(process: "MJF"), material "PA12"
+  color "#303336"
+  param depth: length = 9.2 in 9..13 "Depth below the board top"
+  param back: length = 2 in 1.8..2.6 "Back thickness"
+
+  // One rounded slab, softened toward the back
+  sketch outline_plan on xy { outline = rect(171, 94.4, center: [80, 45], corner: 13.5) }
+  tray = extrude(outline_plan, depth, down: true)
+  back_bevel = chamfer(edges(tray.bottom, tray.sides), 3)
+  soft_side = fillet(edges(back_bevel, tray.sides), 5)
+  // Inside: room under the board, with an inner wall behind the shoulder keys
+  sketch cavity_plan on xy { cavity = rect(167.2, 90.6, center: [80, 45], corner: 11.6) - (rect(24.3, 20.2, center: [5.15, 89.9]) + rect(24.3, 20.2, center: [154.85, 89.9]) - rect(157, 86.6, center: [80, 45], corner: 4)) }
+  cavity = cut(cavity_plan, depth: depth - back)
+  cavity_foot = chamfer(edges(cavity.floor, cavity.walls), 1.5)
+  // Seat for the board itself
+  sketch board_plan on xy { board = rect(160.6, 90.6, center: [80, 45], corner: 5.2) }
+  board_seat = cut(board_plan, depth: 1.75)
+
+  // Screw posts under the board
+  sketch post_plan on xy(-1.6) { posts = repeat(circle(d: 7.2), at: [[4, 54], [4, 16], [156, 48], [38.97, 65], [38.97, 21], [114.97, 65], [114.97, 21]]) }
+  posts = extrude(post_plan, depth - 1.6 - back / 2, down: true)
+  // Plain pillars that hold the board up where the buttons press it
+  sketch pillar_plan on xy(-1.7) { pillars = repeat(circle(d: 4.6), at: [[15, 40], [142, 69], [151, 24], [16, 14], [43, 77.5], [114, 77.5], [125, 27], [31.5, 79.6], [128.5, 79.6], [150, 10]]) }
+  pillars = extrude(pillar_plan, depth - 1.7 - back / 2, down: true)
+  // Frame round the battery, 1 mm clear of it; it also stiffens the back. Open at the notch, where the wires come down
+  sketch fence_plan on xy(-depth + back / 2) { fence = rect(63.2, 69.6, center: [80, 34.8]) - rect(60, 72, center: [80, 33]) - rect(12, 6, center: [88.3, 0]) }
+  fence = extrude(fence_plan, 4.5)
+  // Low ribs either side of the battery
+  sketch stiff_plan on xy(-depth + back / 2) { stiff = repeat(rect(51, 1.6), at: [[23.4, 28], [23.4, 60], [136.6, 28], [136.6, 60]]) + repeat(rect(1.6, 17), at: [[74, 78], [106, 78]]) }
+  stiff_ribs = extrude(stiff_plan, 3)
+  // Side ribs that center the board, since the body is wider than it
+  sketch rib_plan on xy(-0.3) { ribs = repeat(rect(4, 1.6), at: [[-2.3, 27], [-2.3, 66], [162.3, 27], [162.3, 66]]) }
+  ribs = extrude(rib_plan, 4, down: true)
+
+  // Slot in the side for L2 and R2, with a lip left under it
+  sketch trigger_plan on xy { rooms = (rect(36.2, 18.75, center: [10.1, 90.625]) + rect(36.2, 18.75, center: [149.9, 90.625]) - rect(160, 89.8, center: [80, 44.9], corner: 5)) }
+  trigger_rooms = cut(trigger_plan, depth: 6.9)
+  // Square corner behind the inner wall, for the key's lip
+  sketch lip_plan on xy(-4.8) { lips = repeat(rect(5.6, 3), at: [[15.4, 86.8], [144.6, 86.8]]) + repeat(rect(11.4, 7.4), at: [[23.2, 86.5], [136.8, 86.5]]) }
+  lip_rooms = cut(lip_plan, depth: depth - back - 4.8)
+  // Bosses that hold the lower hinge pins
+  sketch boss_plan on xy(-5.2) { bosses = repeat(circle(d: 4.2), at: [[26, 87], [134, 87]]) }
+  bosses = extrude(boss_plan, 3.2, down: true)
+  sketch pin_plan on xy(-5.2) { bores = repeat(circle(d: 2), at: [[26, 87], [134, 87]]) }
+  pin_holes = cut(pin_plan, depth: 3.2)
+
+  // Fine shadow line between the halves
+  shadow_line = chamfer(edges(tray.top, tray.sides), 0.35)
+  // Tongue that locates the top shell, with gaps for the triggers, USB, power key, lights and card
+  sketch tongue_plan on xy(-1) { ring = rect(168.9, 92.3, center: [80, 45], corner: 12.45) - rect(167.3, 90.7, center: [80, 45], corner: 11.65) - rect(38.2, 20.5, center: [9.1, 89.75]) - rect(38.2, 20.5, center: [150.9, 89.75]) - rect(110, 8, center: [80, 91]) - rect(17.6, 8, center: [113.5, 0]) - rect(16, 16, center: [1, 1]) - rect(16, 16, center: [159, 1]) }
+  tongue = extrude(tongue_plan, 2.5)
+
+  // Along the top edge the seam runs lower, so USB, lights and power key sit wholly in the top shell
+  sketch step_plan on xy { step = rect(103.6, 6, center: [80, 93.3]) }
+  seam_step = cut(step_plan, depth: 1.8)
+  step_shadow = chamfer(edges(seam_step.floor, tray.sides), 0.35)
+  sketch low_tongue_plan on xy(-3) { low_ring = (rect(168.9, 92.3, center: [80, 45], corner: 12.45) - rect(167.3, 90.7, center: [80, 45], corner: 11.65)) & rect(102, 6, center: [80, 91]) - rect(13.4, 8, center: [121.6, 91]) - rect(10.4, 8, center: [45.0, 91]) }
+  low_tongue = extrude(low_tongue_plan, 2.2)
+  // Room for the card socket, which reaches into the wall
+  sketch socket_plan on xy { socket = rect(16.6, 3, center: [113.5, 0.4]) }
+  socket_room = cut(socket_plan, depth: 0.2)
+  // Thumb scoop under the card slot
+  sketch scoop_plan on xz(2.2) { scoop = ellipse(18, 5.6, center: [113.5, 0.6]) }
+  scoop = cut(scoop_plan, depth: 0.3)
+  // Rubber strips hide four of the seven screws
+  sketch strip_plan on tray.bottom { strips = repeat(slot(from: [0, -24], to: [0, 24], width: 9), at: [[38.97, -43], [114.97, -43]]) }
+  strip_seats = cut(strip_plan, depth: 0.8)
+  screw_holes = hole(tray.bottom, at: [[4, -54], [4, -16], [156, -48], [38.97, -65], [38.97, -21], [114.97, -65], [114.97, -21]], d: 2.9, counterbore_d: 5.1, counterbore_depth: depth - 4.8)
+  // Narrow air slots under the charger, 8 mm away from the battery
+  sketch vent_plan on tray.bottom { slots = repeat(slot(from: [0, 0], to: [0, 8], width: 1), at: row(from: [48, -83], to: [68, -83], count: 9)) }
+  vents = cut(vent_plan, depth: back + 0.5)
+  // Shallow seat for the pixel A of Arclet, a light inlay; its top points to the console's top edge
+  sketch mark_plan on xy(-depth) { mark = rect(11.50, 3.10, center: [76.97, 52.80]) + rect(17.10, 3.10, center: [76.97, 50.00]) + rect(17.10, 3.10, center: [76.97, 47.20]) + rect(8.70, 3.10, center: [69.97, 44.40]) + rect(8.70, 3.10, center: [83.97, 44.40]) + rect(8.70, 3.10, center: [69.97, 41.60]) + rect(8.70, 3.10, center: [83.97, 41.60]) + rect(28.30, 3.10, center: [76.97, 38.80]) + rect(8.70, 3.10, center: [67.17, 36.00]) + rect(8.70, 3.10, center: [86.77, 36.00]) + rect(8.70, 3.10, center: [67.17, 33.20]) + rect(8.70, 3.10, center: [86.77, 33.20]) }
+  mark_seat = cut(mark_plan, depth: 0.4, from: -0.4)
+  frame print_bed = place(tray.bottom, at: [80, -45])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

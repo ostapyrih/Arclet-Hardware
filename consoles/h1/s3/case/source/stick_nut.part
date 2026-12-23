@@ -1,0 +1,11 @@
+partdown 2
+part "Stick nut M1.6" {
+  material "304 stainless"
+  color "#b8bcc0"
+  bought
+  designation "M1.6 hex nut"
+  // Under the board
+  sketch nut_plan on xy(-1.6) { nut = ngon(6, across: 3.2) - circle(d: 1.6) }
+  nut = extrude(nut_plan, 1.3, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
