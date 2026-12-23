@@ -2,7 +2,7 @@
 
 | Script | What | Needs |
 | --- | --- | --- |
-| `export_fab.py <variant>` | Gerbers + drill (zip), JLCPCB BOM and CPL into `<variant>/fab/`; reads `<variant>/fab.json` | `kicad-cli` (`KICAD_CLI` env var, default macOS app path), Python 3 |
+| `export_fab.py <variant>` | Gerbers + drill (zip), JLCPCB BOM and CPL into `<variant>/fab/`; reads `<variant>/fab.json` | `kicad-cli` (`KICAD_CLI` env var, else `PATH`, else the macOS app path), Python 3 |
 | `refill_zones.py <board.kicad_pcb>` | refill all zones and save the board | KiCad's own Python (has `pcbnew`) |
 
 ```bash

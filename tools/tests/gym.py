@@ -12,12 +12,13 @@ A mutant that still passes means the check is blind to that kind of fault.
 Limits: the baseline is our own board, not an independent known-good design (KiCad's stock
 templates have unrouted nets, so they cannot serve), and the faults are ones we thought of.
 """
-import re, shutil, subprocess, sys, tempfile
+import os, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-KICAD_PY = "/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3"
+_MAC_PY = "/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3"
+KICAD_PY = os.environ.get("KICAD_PYTHON") or (_MAC_PY if os.path.exists(_MAC_PY) else "/usr/bin/python3")
 
 
 def block(text, start):

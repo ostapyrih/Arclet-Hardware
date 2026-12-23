@@ -5,9 +5,9 @@ Usage: python3 tools/check_p4.py [consoles/h1/p4/kicad/arclet_h1.kicad_sch]
 Needs kicad-cli. Exit code 1 when any check fails. It audits the netlist against the Espressif
 ESP32-P4 schematic checklist; it does not replace reading that checklist or a review.
 """
-import re, subprocess, sys, tempfile, os, collections
+import collections, os, re, shutil, subprocess, sys, tempfile
 
-KICAD = os.environ.get("KICAD_CLI", "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli")
+KICAD = os.environ.get("KICAD_CLI") or shutil.which("kicad-cli") or "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
 sch = sys.argv[1] if len(sys.argv) > 1 else "consoles/h1/p4/kicad/arclet_h1.kicad_sch"
 out = tempfile.mktemp(suffix=".xml")
 subprocess.run([KICAD, "sch", "export", "netlist", "--format", "kicadxml", "-o", out, sch], check=True, capture_output=True)
@@ -26,7 +26,7 @@ def check(ok, msg):
     if not ok: fails.append(msg)
 
 # 1. every P4 supply pin on the right rail (Espressif checklist)
-P4 = {"+3V3": [9, 21, 62, 75, 77, 85, 96, 101, 102], "VDD_HP": [26, 54, 76, 91], "VDDO_FLASH": [30, 71],
+P4 = {"+3V3": [9, 21, 51, 62, 75, 77, 85, 96, 101, 102], "VDD_HP": [26, 54, 76, 91], "VDDO_FLASH": [30, 71],
       "VDDO_PSRAM": [59, 67, 72], "VDDO_3": [73], "VDDO_4": [74], "VDD_MIPI": [41]}
 for rail, pins in P4.items():
     bad = [p for p in pins if pin_net.get(("U1", str(p))) != rail]
@@ -44,8 +44,16 @@ for rail, (cnt, uf) in need.items():
 
 # 3. strapping GPIO34..38 (pins 65,66,68,69,70): only GPIO35 BOOT is used, with a pull-up
 check(pin_net.get(("U1", "66")) == "BOOT" and any(r == "R50" for r, _ in nets.get("BOOT", [])), "GPIO35 (BOOT) has pull-up R50 and button")
-for p, g in ((65, 34), (68, 36)):
-    check(pin_net.get(("U1", str(p)), "").startswith("unconnected"), f"GPIO{g} left unused")
+check(pin_net.get(("U1", "65"), "").startswith("unconnected"), "GPIO34 left unused")
+
+
+def pulled(net, rail):
+    """a resistor goes from net to rail"""
+    return any(r.startswith("R") and pin_net.get((r, "1" if p == "2" else "2")) == rail for r, p in nets.get(net, []))
+
+
+# Joint Download boot (USB and UART flashing) needs GPIO35 = 0 AND GPIO36 = 1; GPIO36 floats inside the chip
+check(pulled(pin_net.get(("U1", "68"), "?"), "+3V3"), "GPIO36 has a pull-up (needed for download boot)")
 
 # 4. every ESP-Hosted SDIO line to the C6 has a pull-up and a matching pin
 sdio = {"C6_CLK": (19, 25), "C6_CMD": (20, 24), "C6_D0": (15, 26), "C6_D1": (16, 27), "C6_D2": (17, 28), "C6_D3": (18, 29)}
@@ -61,7 +69,30 @@ for n in ("FLASH_CS", "FLASH_CK", "FLASH_D", "FLASH_Q", "FLASH_WP", "FLASH_HOLD"
 check(any(r == "R47" for r, _ in nets.get("DCDC_FB", [])) and any(r == "R48" for r, _ in nets.get("DCDC_FB", [])), "DCDC_FB divider R47/R48")
 check(pin_net.get(("U9", "3")) == "DCDC_SW" and pin_net.get(("L2", "2")) == "VDD_HP", "DCDC: U9 SW -> L2 -> VDD_HP")
 
-# 6. nets with a single pin (floating stubs), ignoring declared no-connects
+# 6. USB: serial/JTAG by default, high speed when the firmware raises USB_SEL
+def pair(a, b):
+    """same net, or joined by one series resistor"""
+    na, nb = pin_net.get(a), pin_net.get(b)
+    return na and (na == nb or any(r.startswith("R") and nb in (pin_net.get((r, "1")), pin_net.get((r, "2"))) for r, _ in nets[na]))
+
+
+# FSUSB42 channel A = pins 3 (common), 7 (SEL low), 9 (SEL high); channel B = 4, 6, 8. The channels are identical
+# analog switches, so D- runs through the pins the datasheet calls D+ (planar routing). Both must be swapped together.
+for name, usb, common, low, high, fs, hs in (("D-", "USB_DM", 3, 7, 9, 52, 49), ("D+", "USB_DP", 4, 6, 8, 53, 50)):
+    check(pin_net.get(("U12", str(common))) == usb, f"USB switch common {name} on {usb}")
+    check(pair(("U1", str(fs)), ("U12", str(low))), f"USB {name}: P4 pin {fs} (serial/JTAG) on the SEL-low side")
+    check(pair(("U1", str(hs)), ("U12", str(high))), f"USB {name}: P4 pin {hs} (high speed) on the SEL-high side")
+check({p: pin_net.get(("J1", p)) for p in ("A6", "B6", "A7", "B7")} == {"A6": "USB_DP", "B6": "USB_DP", "A7": "USB_DM", "B7": "USB_DM"}, "USB-C data pins")
+check(pin_net.get(("U12", "10")) == "GND" and pulled("USB_SEL", "GND"), "USB switch enabled, SEL pulled low: flashing works without firmware")
+
+# 7. LEDs: cathode on the open-drain charger outputs
+for d, n in (("D1", "CHG_N"), ("D2", "PGOOD_N")):
+    check(pin_net.get((d, "1")) == n, f"{d} cathode on {n}")
+
+# 8. C6 stays off unless the P4 drives its enable
+check(pulled("C6_EN", "GND"), "C6_EN pulled low")
+
+# 9. nets with a single pin (floating stubs), ignoring declared no-connects
 single = [n for n, nodes in nets.items() if len(nodes) == 1 and not n.startswith("unconnected")]
 check(not single, f"no single-pin nets {single if single else ''}")
 print(f"\n{len(fails)} failed")

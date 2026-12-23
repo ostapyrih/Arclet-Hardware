@@ -13,7 +13,7 @@ Nothing here has been built. This is the plan to find out, cheapest check first.
    - KiCad ERC and DRC with schematic parity: `kicad-cli sch erc`, `kicad-cli pcb drc --refill-zones --schematic-parity`.
    - Compare the netlist with the EV-board schematic for the P4 power, flash, crystal and C6 blocks (manual diff).
 3. **Check the order pack** in the JLCPCB preview: component rotation of every IC, polarity of D1/D2, pin 1 of
-   U1/U9/U10/U11, via size option (0.45/0.2 mm needs the smaller-via option), and that the C6 antenna keep-out is clear.
+   U1/U9/U10/U11/U12, via size option (0.45/0.2 mm needs the smaller-via option), and that the C6 antenna keep-out is clear.
 4. **Check the case** against the exported STEP before printing.
 5. Expect **at least one respin**: the first board with a bare P4 is the riskiest part of H1.
 
@@ -30,9 +30,10 @@ Use a bench supply limited to 100 mA, then raise it. Measure with the board unpo
 | 5 | 40 MHz crystal (Y1) | oscillates, no more than +-10 ppm |
 | 6 | UART0 (TP3/TP4) after pressing BOOT+RST | ROM boot message on 115200 |
 | 7 | flash and boot a hello-world | PSRAM size reported, flash ID W25Q128 |
-| 8 | C6 over its own UART pads (TP7..TP10) | flash the ESP-Hosted slave firmware |
+| 8 | C6 over its own UART pads (TP7..TP10); drive GPIO54 high from the P4 or tie C6_EN to 3.3 V first | flash the ESP-Hosted slave firmware |
 | 9 | Wi-Fi scan from the P4 | networks found over SDIO |
-| 10 | microSD, speakers, sticks, buttons, fuel gauge | one at a time |
+| 10 | USB High-Speed: raise GPIO27, start a TinyUSB device on the HS port | the PC lists a 480 Mbit/s device; with GPIO27 low Serial/JTAG is back |
+| 11 | microSD, speakers, sticks, buttons, fuel gauge | one at a time |
 
 Split the rails with 0 R links only where the schematic provides them (flash series resistors R40..R45); there are no
 other cut links in rev 1.
@@ -40,17 +41,24 @@ other cut links in rev 1.
 ## Known open items
 
 - Display: connector J6 is still the S3 placeholder (SPI header). The display decision (OLED/AMOLED, MIPI) is open.
-- Routed with Freerouting after a hand-designed fan-out of every P4 pad (alternating via rows); DRC with schematic parity is clean, but nobody has reviewed the layout by eye yet. Review the 0.35 mm pitch breakout, the VDD_HP, SDIO and USB routes in KiCad before ordering.
-- ADC2 (GPIO49/50) carries VBAT_SENSE and HW_ID: confirm in the P4 TRM that ADC2 is free with Wi-Fi on the C6.
-- TLV62569 (U9) feedback and pin order were taken from its datasheet pin names; verify against the datasheet.
+- USB High-Speed: the pair is about 60 mm long, 0.25 mm wide with a 0.15 mm gap (0.2/0.15 mm between U12 and the P4),
+  sized for 90 Ω over an assumed 0.21 mm prepreg. Order with impedance control and have JLCPCB confirm the stack-up.
+- USB is a device port only. Host mode (flash drives, pads plugged into the console) needs a 5 V source on VBUS and
+  CC role control, which this board does not have.
+- 3.3 V budget: TPS63001 gives about 0.8 A when the battery is below 3.3 V. Measure P4 + Wi-Fi + display + SD together.
+- The amplifiers can deliver about 1 W into 0.5 W speakers: limit the volume in firmware.
+- The stick supply voltage (3.3 V) is unconfirmed: test one stick on a current-limited supply first.
+- Footprint of the speakers was drawn from a drawing (±0.5 mm).
 
 ## Order pack settings (JLCPCB)
 
 Rules used: track 0.1 mm minimum, clearance 0.125 mm, vias 0.45/0.2 mm (P4 fan-out vias 0.35/0.2 mm), 4 layers.
 JLCPCB lists 0.09 mm track/space for 4-layer boards and a 0.2 mm minimum via hole for multilayer; check the quote
-form's via option and run the JLCPCB DFM check on the Gerbers before paying. Via-in-pad is used under the P4
-exposed pad: choose the tented/filled via option or accept solder wicking.
-`tools/export_fab.py consoles/h1/p4` writes the pack to `fab/`; CPL rotations still need a look in the JLCPCB preview.
+form's via option and run the JLCPCB DFM check on the Gerbers before paying. Vias in solder
+pads exist only in the thermal pads of U2, U3, U7 and U8 and in pin 5 (VBUS) of U6; under the P4 and the C6 they sit between the pads. Order tented vias.
+Choose impedance control for the USB pair.
+`tools/export_fab.py consoles/h1/p4` writes the pack to `fab/`. Rotations and origins are corrected
+from `cpl_fix` in `fab.json`, derived by matching our pads to the JLCPCB library parts; check them in the preview anyway.
 
 ## How this board was checked (and what that does not prove)
 
@@ -59,11 +67,12 @@ datasheet asks (an ERC accepts a reset pin tied to the wrong net). So `tools/che
 decoupling, strapping, SDIO and flash chain against the Espressif checklist, and the firmware is validated on an
 Espressif board first. An AI-assisted design still needs a human read of the datasheets for the P4, C6 and TLV62569.
 
-## Open review items (found by the pre-order checks, not fixed)
+## Open review items
 
-- **VDD_HP (1.2 V core)**: 36 mm of the ≈97 mm of track is 0.3 mm, 14 mm is 0.2 mm, 47 mm stays 0.1-0.15 mm. A 4-piece F.Cu pour on /VDD_HP (about 87 mm2, x 72-91.5, y 29-46 around the P4 core pins and caps) now fills the free copper next to them. Not measured: check in KiCad that every VDD_HP pin and capacitor really touches the pour, and add more pour if a pin is still fed by a thin stub.
-- P4 decoupling distances (pad to nearest 100 nF): 2.3-4.5 mm on the 3V3 pins, 3.6-6.9 mm on VDD_HP, 5-9 mm on the VDDO rails. Espressif asks for caps "near" each pin; check on the layout.
-- Not verified against datasheets: TLV62569 pinout was checked (SOT23-5: EN1 GND2 SW3 VIN4 FB5, matches), 0.6 V feedback divider (499k/499k gives 1.2 V), C6 ADC2/Wi-Fi conflict for VBAT_SENSE and HW_ID, USB-C and microSD footprints.
+- Copper resistance, computed from the layout (planes and pours included, not measured): VBUS to charger 4 mΩ, battery to
+  charger and VSYS to the 3.3 V converter under 1 mΩ, 3.3 V to the P4 4 mΩ, VDD_HP to the P4 core pins 3-6 mΩ,
+  VSYS to each amplifier about 105 mΩ.
+- P4 decoupling distances: Espressif asks for caps "near" each pin; most are 2-7 mm away because of the fan-out.
 - Silkscreen: 178 silk-over-copper and 95 silk-overlap warnings, 2 silk clipped at the board edge. JLCPCB clips silk on pads; cosmetic.
 - `python3 tools/check_all.py consoles/h1/p4` runs ERC, DRC with parity, parts-outside-outline, the unrouted count and `check_p4.py`.
 - `python3 tools/tests/gym.py consoles/h1/p4` checks the checks: it damages a copy of the board 13 ways (deleted track, short, thin track, tiny via, overlapping or off-board parts, missing part, truncated file, removed decoupling, renamed power net, removed pull-ups, removed PWR_FLAGs) and requires each to fail. It found two blind spots (a part off the board, and a part missing from the board) and both are fixed. It cannot find faults nobody thought of, and its baseline is our own board.

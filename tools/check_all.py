@@ -9,10 +9,10 @@ variant's own netlist audit (check_<platform>.py if it exists). A clean run is a
 not sign-off: pin functions still need a human read of the datasheets, and the Gerbers a
 look in the JLCPCB preview and DFM check.
 """
-import json, os, re, subprocess, sys, tempfile
+import json, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
-CLI = os.environ.get("KICAD_CLI", "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli")
+CLI = os.environ.get("KICAD_CLI") or shutil.which("kicad-cli") or "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
 
 
 def balanced(text, start):

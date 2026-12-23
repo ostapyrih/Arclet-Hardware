@@ -5,6 +5,284 @@
 	(uuid a484d3f7-4f9c-44af-ae93-b063d60819bf)
 	(paper "A1")
 	(lib_symbols
+		(symbol "Interface_USB:FSUSB42MUX"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at -6.35 8.89 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "FSUSB42MUX"
+				(at 7.62 8.89 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Package_SO:MSOP-10_3x3mm_P0.5mm"
+				(at 0 -20.32 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.onsemi.com/pub/Collateral/FSUSB42-D.PDF"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Low-Power, Two-Port, High-Speed, USB2.0 (480Mbps) or UART Switch, MSOP-10"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "USB 2.0 UART High Speed Switch"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "MSOP*3x3mm*P0.5mm*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "FSUSB42MUX_0_1"
+				(rectangle
+					(start 7.62 7.62)
+					(end -7.62 -7.62)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "FSUSB42MUX_1_1"
+				(pin power_in line
+					(at 0 10.16 270)
+					(length 2.54)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -10.16 -5.08 0)
+					(length 2.54)
+					(name "SEL"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -10.16 5.08 0)
+					(length 2.54)
+					(name "D+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -10.16 2.54 0)
+					(length 2.54)
+					(name "D-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -10.16 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 10.16 -5.08 180)
+					(length 2.54)
+					(name "HSD1-"
+						(effects
+							(font
+								(size 0.9906 0.9906)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 10.16 -2.54 180)
+					(length 2.54)
+					(name "HSD1+"
+						(effects
+							(font
+								(size 0.9906 0.9906)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(name "HSD2-"
+						(effects
+							(font
+								(size 0.9906 0.9906)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 10.16 5.08 180)
+					(length 2.54)
+					(name "HSD2+"
+						(effects
+							(font
+								(size 0.9906 0.9906)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -10.16 -2.54 0)
+					(length 2.54)
+					(name "~{OE}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector:USB_C_Receptacle_USB2.0_16P"
 			(pin_names
 				(offset 1.016)
@@ -11571,7 +11849,7 @@
 				)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "3k"
 			(at 182.88 39.37 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11614,7 +11892,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25804"
+		(property "LCSC" "C4211"
 			(at 180.34 39.37 0)
 			(effects
 				(font
@@ -12236,7 +12514,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2286"
+		(property "LCSC" "C12624"
 			(at 175.26 95.25 0)
 			(effects
 				(font
@@ -13841,7 +14119,7 @@
 		)
 		(uuid "78b515eb-0869-4a5a-a9b6-aa51da5a85b9")
 	)
-	(label "CHG_LED"
+	(label "CHG_N"
 		(at 143.51 95.25 180)
 		(effects
 			(font
@@ -13851,7 +14129,7 @@
 		)
 		(uuid "cb762a75-55e5-499a-bf54-1274fcd12b2f")
 	)
-	(label "CHG_N"
+	(label "CHG_LED"
 		(at 156.21 95.25 0)
 		(effects
 			(font
@@ -13881,7 +14159,7 @@
 		)
 		(uuid "929b86c5-6cd1-4436-966a-5d5793033b24")
 	)
-	(label "PG_LED"
+	(label "PGOOD_N"
 		(at 168.91 95.25 180)
 		(effects
 			(font
@@ -13891,7 +14169,7 @@
 		)
 		(uuid "977a02c5-eb60-42f9-9c27-b8b1527508c0")
 	)
-	(label "PGOOD_N"
+	(label "PG_LED"
 		(at 181.61 95.25 0)
 		(effects
 			(font
@@ -20973,7 +21251,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5"
+		(property "Footprint" "arclet:SH-TF-01A"
 			(at 189.23 287.02 0)
 			(hide yes)
 			(show_name no)
@@ -20984,7 +21262,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/693072010801.pdf"
+		(property "Datasheet" ""
 			(at 160.02 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -26018,7 +26296,7 @@
 		)
 		(uuid "1a74fa06-79c1-4814-ad1e-b46f501250a9")
 	)
-	(label "STICK_EN"
+	(label "AMP_SD"
 		(at 500.38 148.59 180)
 		(effects
 			(font
@@ -26028,7 +26306,7 @@
 		)
 		(uuid "07869c17-db1a-4d9a-b6f2-15f70d8a9e88")
 	)
-	(label "AMP_SD"
+	(label "STICK_EN"
 		(at 500.38 151.13 180)
 		(effects
 			(font
@@ -26318,7 +26596,7 @@
 		)
 		(uuid "0b697cc0-1ca6-4297-aa7b-58e11e79260b")
 	)
-	(label "USB_DM"
+	(label "P4FS_DM"
 		(at 591.82 217.17 270)
 		(effects
 			(font
@@ -26328,7 +26606,7 @@
 		)
 		(uuid "e14554c3-7f62-47e2-a68e-766f2e510c01")
 	)
-	(label "USB_DP"
+	(label "P4FS_DP"
 		(at 622.3 200.66 0)
 		(effects
 			(font
@@ -35400,7 +35678,7 @@
 		)
 		(uuid "4da3ac3d-5303-43c8-a219-92ab8525511a")
 	)
-	(label "+3V3"
+	(label "GND"
 		(at 524.51 358.14 90)
 		(effects
 			(font
@@ -36497,16 +36775,8 @@
 		(uuid "7b60032d-9fc7-4e09-9cc3-6c0b274b7e0c")
 	)
 	(no_connect
-		(at 619.76 193.04000000000002)
-		(uuid "f1a51fe9-606c-488f-bfea-da31349b4b2e")
-	)
-	(no_connect
 		(at 619.76 170.18)
 		(uuid "f8577a12-565c-4ef3-a6f7-561dce068816")
-	)
-	(no_connect
-		(at 619.76 162.56)
-		(uuid "d971123f-832f-42b3-8105-29dba00610e2")
 	)
 	(no_connect
 		(at 571.5 125.73)
@@ -36587,18 +36857,6 @@
 	(no_connect
 		(at 581.6600000000001 214.63)
 		(uuid "c625fb16-f110-44ee-a78b-7c6415bd3c2b")
-	)
-	(no_connect
-		(at 584.2 214.63)
-		(uuid "8eebd1e8-3121-4ffd-9090-57ab9595f73e")
-	)
-	(no_connect
-		(at 586.74 214.63)
-		(uuid "51af36b8-ac93-44d9-90af-64e71b942780")
-	)
-	(no_connect
-		(at 589.2800000000001 214.63)
-		(uuid "8fc443e4-5eb0-4e10-8fdc-b62316d0bf01")
 	)
 	(no_connect
 		(at 712.4699999999999 152.4)
@@ -36843,6 +37101,1698 @@
 			(type default)
 		)
 		(uuid "eeacecdf-f7c6-454d-859a-08b3883e5e33")
+	)
+	(wire
+		(pts
+			(xy 619.76 162.56) (xy 622.30 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c3959166-5193-4184-a506-7b97a957e02c")
+	)
+	(label "STRAP36"
+		(at 622.30 162.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "872cd050-5eb7-4da9-b41a-fca15662ac15")
+	)
+	(wire
+		(pts
+			(xy 619.76 193.04) (xy 622.30 193.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "010f2c6f-ba5a-475a-886a-d0bee4371fd9")
+	)
+	(label "USB_SEL"
+		(at 622.30 193.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e6c10634-e29b-4446-bf9a-c42ebc37560e")
+	)
+	(wire
+		(pts
+			(xy 584.20 214.63) (xy 584.20 217.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0c679935-171d-4fa2-ae57-30a94b3d5319")
+	)
+	(label "USBHS_DM"
+		(at 584.20 217.17 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "98465577-76ef-4faf-a503-e1629ebfcde1")
+	)
+	(wire
+		(pts
+			(xy 586.74 214.63) (xy 586.74 217.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7a19d3ac-4393-42f1-afbd-e93db7707c13")
+	)
+	(label "USBHS_DP"
+		(at 586.74 217.17 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e8009895-87cf-4e18-a6d9-b2ae8bfaae31")
+	)
+	(wire
+		(pts
+			(xy 589.28 214.63) (xy 589.28 217.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1d40f4dc-b099-4bb5-9e56-457cacf8bedd")
+	)
+	(label "+3V3"
+		(at 589.28 217.17 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ed5abe93-668a-4daf-8462-ed02d5ed67c0")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 480.06 459.74 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "daa4043f-09ac-4aeb-b458-e46d319a9439")
+		(property "Reference" "R60"
+			(at 477.52 459.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 482.60 459.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 478.28 459.74 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 480.06 459.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 480.06 459.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5453c2c9-121e-48f0-a440-83038ecda45d")
+		)
+		(pin "2"
+			(uuid "08ec5613-4635-44d4-8c05-a44cf3c4da39")
+		)
+		(instances
+			(project "arclet_h1"
+				(path "/a484d3f7-4f9c-44af-ae93-b063d60819bf"
+					(reference "R60")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 480.06 455.93) (xy 480.06 453.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d86e8190-f6db-4774-ad61-6fd7287e4482")
+	)
+	(label "+3V3"
+		(at 480.06 453.39 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "caa3c12c-9085-4c66-89a9-681d8c38487a")
+	)
+	(wire
+		(pts
+			(xy 480.06 463.55) (xy 480.06 466.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "95f3d86b-8970-4f5e-97ac-34a482809998")
+	)
+	(label "STRAP36"
+		(at 480.06 466.09 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "63715bf5-1e23-4e58-bb74-75705742f13e")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 495.30 459.74 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6dfa0769-a794-46db-963a-02c6e96b3811")
+		(property "Reference" "R61"
+			(at 492.76 459.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 497.84 459.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 493.52 459.74 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 495.30 459.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 495.30 459.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5aa4572c-07ec-43fe-95de-d84eae962138")
+		)
+		(pin "2"
+			(uuid "f5bdcb9b-2f02-4030-85eb-5c2e8b52c44e")
+		)
+		(instances
+			(project "arclet_h1"
+				(path "/a484d3f7-4f9c-44af-ae93-b063d60819bf"
+					(reference "R61")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 495.30 455.93) (xy 495.30 453.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f8180876-6aca-4e1d-b13f-c779c2b451db")
+	)
+	(label "USB_SEL"
+		(at 495.30 453.39 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a363c2e2-a7f0-4d5d-8d8e-922dc274750a")
+	)
+	(wire
+		(pts
+			(xy 495.30 463.55) (xy 495.30 466.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d34af8af-440d-4f6c-82c4-5df93f24674d")
+	)
+	(label "GND"
+		(at 495.30 466.09 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b1c0c8b5-ee34-4485-a0b8-4dc5fe45bc6b")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 510.54 459.74 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f69619a2-8ad0-4f04-b2cb-c0e6c4e84a6b")
+		(property "Reference" "R62"
+			(at 508.00 459.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "22R"
+			(at 513.08 459.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 508.76 459.74 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23345"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 510.54 459.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 510.54 459.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b832f4f7-d2a2-49e6-8dd3-d87b7368eed3")
+		)
+		(pin "2"
+			(uuid "679df3c9-5020-4394-97d1-7974e9ae720a")
+		)
+		(instances
+			(project "arclet_h1"
+				(path "/a484d3f7-4f9c-44af-ae93-b063d60819bf"
+					(reference "R62")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 510.54 455.93) (xy 510.54 453.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bcb37cd1-0997-49a8-8e74-f4120f0af3fb")
+	)
+	(label "P4FS_DP"
+		(at 510.54 453.39 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3ae6bad2-adc5-4b12-b406-a672e71f389c")
+	)
+	(wire
+		(pts
+			(xy 510.54 463.55) (xy 510.54 466.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9c0a6e8a-e3b4-4734-8bb2-e2060c490b7c")
+	)
+	(label "USBFS_DP"
+		(at 510.54 466.09 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "063243a3-d6b5-4955-91e1-e2c14b93e6b8")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 525.78 459.74 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "eff6a944-e91d-4306-b048-42f3d56b90a8")
+		(property "Reference" "R63"
+			(at 523.24 459.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "22R"
+			(at 528.32 459.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 524.00 459.74 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23345"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 525.78 459.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 525.78 459.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "bbbc5ccc-ed87-45e7-821b-f06736f82090")
+		)
+		(pin "2"
+			(uuid "4395bcb4-e069-499a-99a5-b8c73b6568ed")
+		)
+		(instances
+			(project "arclet_h1"
+				(path "/a484d3f7-4f9c-44af-ae93-b063d60819bf"
+					(reference "R63")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 525.78 455.93) (xy 525.78 453.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c28056b8-078f-44b2-b6fc-209c38241828")
+	)
+	(label "P4FS_DM"
+		(at 525.78 453.39 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8363348f-1be3-434d-8421-8b8ca8f95d59")
+	)
+	(wire
+		(pts
+			(xy 525.78 463.55) (xy 525.78 466.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "825b5a2b-cbad-42c3-a27b-865c455d1ec2")
+	)
+	(label "USBFS_DM"
+		(at 525.78 466.09 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "533f7559-1f9b-4e64-adf0-b6b106b6575a")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 541.02 459.74 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "32036447-75af-40f7-8049-1f3da920ed74")
+		(property "Reference" "C69"
+			(at 538.48 459.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10nF"
+			(at 543.56 459.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 541.98 455.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C57112"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 541.02 459.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 541.02 459.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1afe49a4-a0b4-492d-be0d-366309b3e616")
+		)
+		(pin "2"
+			(uuid "6aafabb3-1f58-41aa-89d6-7877006c5e6e")
+		)
+		(instances
+			(project "arclet_h1"
+				(path "/a484d3f7-4f9c-44af-ae93-b063d60819bf"
+					(reference "C69")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 541.02 455.93) (xy 541.02 453.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c9101769-9d9c-402c-981e-4dce6dd3fd9d")
+	)
+	(label "+3V3"
+		(at 541.02 453.39 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "547aa69a-d9dc-4e0f-8231-3f1dafe3067e")
+	)
+	(wire
+		(pts
+			(xy 541.02 463.55) (xy 541.02 466.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9e4ee669-90d2-45ed-93ce-4bbe9c39b1e9")
+	)
+	(label "GND"
+		(at 541.02 466.09 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "05fc6f29-8d9d-469e-9574-228cadd5aa5e")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 556.26 459.74 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "502d9599-dc87-4138-947f-c4679785ef5f")
+		(property "Reference" "C70"
+			(at 553.72 459.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 558.80 459.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 557.22 455.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 556.26 459.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 556.26 459.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "71bf6423-4c23-4256-905d-abf60d2573a3")
+		)
+		(pin "2"
+			(uuid "d80e0ac1-9802-4c99-b162-ca73007dcc4a")
+		)
+		(instances
+			(project "arclet_h1"
+				(path "/a484d3f7-4f9c-44af-ae93-b063d60819bf"
+					(reference "C70")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 556.26 455.93) (xy 556.26 453.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b5227a24-37b7-4af6-8ca5-ee8e563e62bb")
+	)
+	(label "+3V3"
+		(at 556.26 453.39 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bb252bbd-90df-40da-b826-35074d2d7664")
+	)
+	(wire
+		(pts
+			(xy 556.26 463.55) (xy 556.26 466.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "91d44005-1a09-4bcf-bb87-17f56f2b2d3e")
+	)
+	(label "GND"
+		(at 556.26 466.09 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "aa8223d2-4a19-4e83-a6e3-53db2c32572f")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 571.50 459.74 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d5ddd412-5354-43ca-a78f-219ef056cf56")
+		(property "Reference" "C71"
+			(at 568.96 459.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7uF"
+			(at 574.04 459.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 572.46 455.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C19666"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 571.50 459.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 571.50 459.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c1c65971-3ee9-4ed3-80a3-7492d6262116")
+		)
+		(pin "2"
+			(uuid "728d238d-b496-477b-b29a-7176c14c0fd1")
+		)
+		(instances
+			(project "arclet_h1"
+				(path "/a484d3f7-4f9c-44af-ae93-b063d60819bf"
+					(reference "C71")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 571.50 455.93) (xy 571.50 453.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b89a9eaf-14ce-4949-ab2b-549bd71ba2f6")
+	)
+	(label "+3V3"
+		(at 571.50 453.39 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "aa0d97f8-40be-401c-82af-913a524ac874")
+	)
+	(wire
+		(pts
+			(xy 571.50 463.55) (xy 571.50 466.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a7917b85-9f0f-48ce-b03c-5229b6189c1a")
+	)
+	(label "GND"
+		(at 571.50 466.09 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5d6e53e7-6c7d-4bf7-82ba-08fb7a24af12")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 586.74 459.74 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "92509801-c6e4-4a2d-abef-642c14f9739a")
+		(property "Reference" "C72"
+			(at 584.20 459.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 589.28 459.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 587.70 455.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 586.74 459.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 586.74 459.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a9f84d74-ac3e-48a0-8305-04c840511128")
+		)
+		(pin "2"
+			(uuid "df616dff-09c7-4d34-aac8-5e3567bf174f")
+		)
+		(instances
+			(project "arclet_h1"
+				(path "/a484d3f7-4f9c-44af-ae93-b063d60819bf"
+					(reference "C72")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 586.74 455.93) (xy 586.74 453.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0136908a-dd03-467a-9ed1-628572644e19")
+	)
+	(label "+3V3"
+		(at 586.74 453.39 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "78556618-2b03-4a22-b7af-a96169761c76")
+	)
+	(wire
+		(pts
+			(xy 586.74 463.55) (xy 586.74 466.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "55141b7d-c385-42f9-9d7c-b0c453d91fb3")
+	)
+	(label "GND"
+		(at 586.74 466.09 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1109f0b5-1b06-4daa-b5f8-5c65015ff6f9")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 601.98 459.74 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4bc1e510-0da6-4383-b2fa-499da9958e5b")
+		(property "Reference" "C73"
+			(at 599.44 459.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 604.52 459.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 602.94 455.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 601.98 459.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 601.98 459.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8e792cfe-5cb8-4b0a-b26e-cb0bc3a95489")
+		)
+		(pin "2"
+			(uuid "34712404-51b5-4600-9017-9e1c9f8fcde8")
+		)
+		(instances
+			(project "arclet_h1"
+				(path "/a484d3f7-4f9c-44af-ae93-b063d60819bf"
+					(reference "C73")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 601.98 455.93) (xy 601.98 453.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c3b4437f-3983-4911-9afc-8ec8a907826c")
+	)
+	(label "+3V3"
+		(at 601.98 453.39 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2faeae10-a262-4bae-bbef-d07f47205067")
+	)
+	(wire
+		(pts
+			(xy 601.98 463.55) (xy 601.98 466.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "87233824-2acb-4c08-9591-dc8e5a5354a9")
+	)
+	(label "GND"
+		(at 601.98 466.09 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "4f80c1df-f6bd-4a71-8220-c79d3ad01a37")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 617.22 459.74 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6ce5d2a0-d798-4659-a8f4-8cdd0e25f94f")
+		(property "Reference" "C74"
+			(at 614.68 459.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "22uF"
+			(at 619.76 459.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 618.19 455.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C45783"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 617.22 459.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 617.22 459.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "58519515-9ed7-4582-b5ed-909a83b53368")
+		)
+		(pin "2"
+			(uuid "61290f12-7d50-49cd-89e4-873c7c9fccb2")
+		)
+		(instances
+			(project "arclet_h1"
+				(path "/a484d3f7-4f9c-44af-ae93-b063d60819bf"
+					(reference "C74")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 617.22 455.93) (xy 617.22 453.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d50c4525-a4db-482a-8422-5709921d4c4a")
+	)
+	(label "VDD_HP"
+		(at 617.22 453.39 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e51a73e8-25ca-4aa4-b3ae-61d380d74490")
+	)
+	(wire
+		(pts
+			(xy 617.22 463.55) (xy 617.22 466.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "589e9294-7487-49ee-a7b5-e4b774976853")
+	)
+	(label "GND"
+		(at 617.22 466.09 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "0cd5a781-1333-44f0-b251-30be9e61a857")
+	)
+	(symbol
+		(lib_id "Interface_USB:FSUSB42MUX")
+		(at 560.07 500.38 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "aceb1680-07a8-4a4f-b430-7c722e12fb88")
+		(property "Reference" "U12"
+			(at 560.07 484.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "FSUSB42MUX"
+			(at 560.07 516.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_SO:MSOP-10_3x3mm_P0.5mm"
+			(at 560.07 500.38 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.onsemi.com/download/data-sheet/pdf/fsusb42-d.pdf"
+			(at 560.07 500.38 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "USB 2.0 high-speed 2:1 switch"
+			(at 560.07 500.38 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C11355"
+			(at 560.07 500.38 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "310db3af-7ccd-463b-885e-e0cfa645a284")
+		)
+		(pin "2"
+			(uuid "c1ab382c-e4d9-482d-96a2-f338bd3c46d6")
+		)
+		(pin "3"
+			(uuid "f0bc8d3b-04b1-48b5-a9cf-8b7037879ade")
+		)
+		(pin "4"
+			(uuid "08f3f207-5a49-45aa-a84a-0baa677d8cd6")
+		)
+		(pin "5"
+			(uuid "9d940b17-05fd-42c2-9bef-f0cf3d8f4937")
+		)
+		(pin "6"
+			(uuid "833b3ab8-fa49-4ee6-8cbc-c623b3408aa1")
+		)
+		(pin "7"
+			(uuid "c64d6837-6292-4a56-bcc0-3468f823871f")
+		)
+		(pin "8"
+			(uuid "7f58970a-072d-489f-af27-29a85f2dbff5")
+		)
+		(pin "9"
+			(uuid "638399a5-69d0-4ddc-b3c8-1c5d60a1c65f")
+		)
+		(pin "10"
+			(uuid "11f151ca-4029-480a-9be3-265de2923090")
+		)
+		(instances
+			(project "arclet_h1"
+				(path "/a484d3f7-4f9c-44af-ae93-b063d60819bf"
+					(reference "U12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 560.07 490.22) (xy 560.07 487.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "99dd3dec-866f-47bc-9ee1-abe3fa467420")
+	)
+	(label "+3V3"
+		(at 560.07 487.68 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b8d450e6-85bf-45d5-b70e-f33a19819309")
+	)
+	(wire
+		(pts
+			(xy 549.91 505.46) (xy 547.37 505.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f131b25a-72b7-4f9f-aef2-1bef425791fd")
+	)
+	(label "USB_SEL"
+		(at 547.37 505.46 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6693a115-1edb-4a3e-8fca-5da03a015823")
+	)
+	(wire
+		(pts
+			(xy 549.91 495.30) (xy 547.37 495.30)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "085d8ce6-5776-4a32-900d-ab17f9313736")
+	)
+	(label "USB_DM"
+		(at 547.37 495.30 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5081fd7e-c4c7-4f7f-8c6b-3255b18446cb")
+	)
+	(wire
+		(pts
+			(xy 549.91 497.84) (xy 547.37 497.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2549618e-8edd-4d93-a58e-e26cfa19e061")
+	)
+	(label "USB_DP"
+		(at 547.37 497.84 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "20a19eaf-20c7-43e2-a37e-984b79ed71dd")
+	)
+	(wire
+		(pts
+			(xy 560.07 510.54) (xy 560.07 513.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f2c8ceda-1c89-4930-8821-9635c9585fa2")
+	)
+	(label "GND"
+		(at 560.07 513.08 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "936e817b-4705-4690-bfbe-59608eb022ed")
+	)
+	(wire
+		(pts
+			(xy 570.23 505.46) (xy 572.77 505.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9a46edcc-6e28-4477-a84d-f7f3c68b8192")
+	)
+	(label "USBFS_DP"
+		(at 572.77 505.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8889e3bd-a2a3-4f73-adb2-7f7233071d42")
+	)
+	(wire
+		(pts
+			(xy 570.23 502.92) (xy 572.77 502.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "23ebf54d-a738-454c-8eb5-a9ad68bd661e")
+	)
+	(label "USBFS_DM"
+		(at 572.77 502.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6a614425-0111-4556-92f9-3f938fe03007")
+	)
+	(wire
+		(pts
+			(xy 570.23 497.84) (xy 572.77 497.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7ad63fca-b4e4-4338-8a01-c5384270e8a5")
+	)
+	(label "USBHS_DP"
+		(at 572.77 497.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "426c3ba4-b801-440c-a7cb-2b8f4e52d1b9")
+	)
+	(wire
+		(pts
+			(xy 570.23 495.30) (xy 572.77 495.30)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "69da5ba4-090e-41ce-bd7c-c65dc34cd06b")
+	)
+	(label "USBHS_DM"
+		(at 572.77 495.30 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b9761dd1-d227-4d1c-b8d2-4d8eb3541514")
+	)
+	(wire
+		(pts
+			(xy 549.91 502.92) (xy 547.37 502.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5b8d06ab-799d-476c-8946-bd26832a4f2b")
+	)
+	(label "GND"
+		(at 547.37 502.92 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3ebf4553-3851-4a9d-861f-38d8803d929d")
 	)
 	(sheet_instances
 		(path "/"

@@ -7,15 +7,18 @@
 Reads  <variant>/fab.json and <variant>/kicad/<project>.kicad_{pcb,sch}
 Writes <variant>/fab/ (gerbers/, gerbers.zip, <project>_bom_jlcpcb.csv, <project>_cpl_jlcpcb.csv)
 
-Needs only kicad-cli (KICAD_CLI env var, default: the macOS app bundle) and the Python
+Needs only kicad-cli (KICAD_CLI env var, else PATH, else the macOS app bundle) and the Python
 standard library. Refill the zones first (tools/refill_zones.py) or the plotted copper is stale.
 Every symbol needs an `LCSC` field; parts that share an LCSC number are merged into one BOM
 line (JLCPCB drops duplicate lines).
+
+`cpl_fix` in fab.json maps a reference to [rotation, dx, dy]: how the JLCPCB library part must be turned
+(degrees counter-clockwise) and where its origin sits in our footprint (mm, y up, before our rotation).
 """
-import csv, json, os, re, subprocess, sys, zipfile
+import csv, json, math, os, re, shutil, subprocess, sys, zipfile
 from pathlib import Path
 
-CLI = os.environ.get("KICAD_CLI", "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli")
+CLI = os.environ.get("KICAD_CLI") or shutil.which("kicad-cli") or "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
 
 
 def run(args):
@@ -72,8 +75,18 @@ def main(variant):
             w.writerow([comment, ",".join(sorted(refs, key=natural)), fp, lcsc])
 
     # CPL: only assembled parts, all on Top (single-sided SMT)
-    cpl = [[p["Ref"], p["PosX"] + "mm", p["PosY"] + "mm", "Top", p["Rot"]]
-           for p in csv.DictReader(open(pos)) if p["Ref"] in assembled]
+    fix, cpl = cfg.get("cpl_fix", {}), []
+    if set(fix) - assembled:
+        sys.exit(f"cpl_fix names parts that are not assembled: {sorted(set(fix) - assembled)}")
+    for p in csv.DictReader(open(pos)):
+        if p["Ref"] not in assembled:
+            continue
+        turn, dx, dy = fix.get(p["Ref"], (0, 0, 0))
+        rot = float(p["Rot"])
+        a = math.radians(rot)
+        x = float(p["PosX"]) + dx * math.cos(a) - dy * math.sin(a)
+        y = float(p["PosY"]) + dx * math.sin(a) + dy * math.cos(a)
+        cpl.append([p["Ref"], f"{x:.4f}mm", f"{y:.4f}mm", "Top", f"{(rot + turn) % 360:.1f}"])
     with open(fab / f"{name}_cpl_jlcpcb.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
@@ -84,7 +97,7 @@ def main(variant):
         for p in sorted((fab / "gerbers").iterdir()):
             z.write(p, p.name)
     print(f"BOM lines {len(merged)}, CPL parts {len(cpl)}, missing LCSC: {missing}")
-    print("CPL rotations are NOT corrected for JLCPCB: check them in the JLCPCB placement preview.")
+    print(f"CPL: {len(fix)} parts corrected from cpl_fix; still check every part in the JLCPCB placement preview.")
 
 
 if __name__ == "__main__":

@@ -5,3 +5,5 @@ https://github.com/dbenoy/thumbstick-breakout by Daniel Benoy, licensed under
 Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0),
 which in turn follows the C&K THB001P mechanical drawing. Changes: renamed to
 `PS5_Hall_Stick`. Any derivative of this file must keep this notice and the same license.
+
+`SH-TF-01A.kicad_mod` (microSD socket, LCSC C22383473) follows the land pattern of the JLCPCB library part.
