@@ -20,7 +20,7 @@ Renders of the S3 version; nothing has been printed yet. [Board picture](../../d
 | Controls | 2 small Hall analog sticks (Joy-Con 2 style, on a flex connector) with press, d-pad, A/B/X/Y, 4 shoulder keys, START, SELECT, HOME, POWER |
 | Audio | stereo: 2× MAX98357A, 2× SMD speaker |
 | Storage | microSD on its own SPI host |
-| Power | USB-C (power, charge, native USB flashing), 1S LiPo up to 4.5 × 58 × 66 mm with its protection board, a 10 kΩ thermistor on the pack, BQ24074 power path ≈1 A, MAX17048 fuel gauge; POWER key for firmware sleep, held about 7.5 s it resets the board |
+| Power | USB-C (power, charge, native USB flashing), 1S LiPo up to 4.5 × 58 × 66 mm with its protection board, a 10 kΩ thermistor on the pack, BQ24074 power path (charges at ≈1 A from a USB-C source of 1.5 A or more, 0.5 A input from a computer or unknown source), MAX17048 fuel gauge; POWER key for firmware sleep, held about 7.5 s it resets the board |
 | Board | 160 × 90 mm, 4 layers, all SMT on one side (JLCPCB Standard PCBA; the ESP32 module rules out Economic) |
 | Case | 3D printed, 171 × 94.4 × 18 mm without the stick caps; see [s3/case/case_brief.md](s3/case/case_brief.md) |
 

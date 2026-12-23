@@ -1,10 +1,10 @@
 {
   "project": "arclet_h1",
   "skip_refs": "^(J6|TH1|TP\\d+|MH\\d+)$",
-  "names": {"C1121873": "Tactile switch TS-1187A", "C388883": "Side-press switch EVQP7C", "C5213747": "FPC connector 5P 0.5mm (stick)", "C54582899": "JST PH 2P side entry", "C965860": "LED side view red", "C965863": "LED side view green"},
+  "names": {"C1121873": "Tactile switch TS-1187A", "C388883": "Side-press switch EVQP7C", "C5213747": "FPC connector 5P 0.5mm (stick)", "C54582899": "JST PH 2P side entry", "C2836598": "USB-C current detector TUSB320LI", "C965860": "LED side view red", "C965863": "LED side view green"},
   "cpl_fix": {
     "U1": [0, 0, -3.63], "U4": [270, 0, 0], "U5": [270, 0, 0], "U6": [270, 0, 0], "U7": [270, 0, 0], "U8": [270, 0, 0], "U9": [270, 0, 0],
-    "Q1": [180, 0, 0], "Q2": [180, 0, 0], "J1": [0, 0, 1.57], "J2": [0, 0, -0.08],
+    "Q1": [180, 0, 0], "Q2": [180, 0, 0], "Q3": [180, 0, 0], "J1": [0, 0, 1.57], "J2": [0, 0, -0.08],
     "J3": [90, -7.9, -17.75], "J4": [90, -7.9, -17.75],
     "LS1": [0, 0, -0.65], "LS2": [0, 0, -0.65]
   }
