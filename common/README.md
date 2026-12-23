@@ -21,4 +21,7 @@ library file later changes; re-sync deliberately, not by accident.
 | --- | --- | --- |
 | `PS5_Hall_Stick` | `arclet_conn` / `arclet.pretty` | PS5-style Hall thumbstick, 8 THT pads; derived from a CC BY-SA 4.0 footprint, see its README |
 | `SPK_GSPK1304S` | `arclet.pretty` | INGHAi GSPK1304S-8R0.5W SMD speaker, 13×13×4 mm; pads drawn from a ±0.5 mm vendor drawing, not yet checked on a board |
+| `JoyStick_FPC5` / `JoyStick_Switch2_FPC5` | `arclet_conn` / `arclet.pretty` | Joy-Con 2 style Hall stick on a 5-way 0.5 mm FPC connector; pinout from a single third-party source, see the footprint README |
+| `TPS3422` | `arclet` | push-button reset chip (long press on POWER) |
+| `NTC_SolderPads`, `LED_0603_SideView_XL-1606` | `arclet.pretty` | battery thermistor pads; side-view LED |
 | `max17048` | `arclet` / `arclet.pretty` | MAX17048 fuel gauge; the board uses the standard DFN-8 footprint, this one is a spare drawn from the vendor land pattern |

@@ -1,0 +1,13 @@
+(footprint "NTC_SolderPads"
+	(version 20241229)
+	(generator "pcbnew")
+	(layer "F.Cu")
+	(descr "Two hand-solder pads for the leads of a battery NTC thermistor")
+	(property "Reference" "REF**" (at 0 -2 0) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12))))
+	(property "Value" "NTC" (at 0 2 0) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))
+	(attr smd exclude_from_pos_files)
+	(pad "1" smd roundrect (at -1.15 0) (size 1.6 2) (layers "F.Cu" "F.Mask") (roundrect_rratio 0.2))
+	(pad "2" smd roundrect (at 1.15 0) (size 1.6 2) (layers "F.Cu" "F.Mask") (roundrect_rratio 0.2))
+	(fp_rect (start -2.2 -1.25) (end 2.2 1.25) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))
+	(fp_rect (start -2.1 -1.15) (end 2.1 1.15) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab"))
+)
