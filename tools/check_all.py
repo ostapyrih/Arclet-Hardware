@@ -47,6 +47,50 @@ def outside_outline(pcb):
     return out
 
 
+def points(text):
+    return [(float(x), float(y)) for x, y in re.findall(r"\(xy\s+(-?[\d.]+)\s+(-?[\d.]+)\)", text)]
+
+
+def inside(x, y, poly):
+    hit = False
+    for (x1, y1), (x2, y2) in zip(poly, poly[1:] + poly[:1]):
+        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
+            hit = not hit
+    return hit
+
+
+def copper_under_antenna(pcb):
+    """Filled copper, on any layer, inside the antenna keep-out of an ESP32 module.
+    KiCad's DRC misses it on the inner layers: the footprints' keep-out covers F.Cu and B.Cu only."""
+    text = pcb.read_text()
+    fills = []
+    for m in re.finditer(r"\n\t\(zone\b", text):
+        for f in re.finditer(r"\(filled_polygon\b", z := balanced(text, m.start() + 2)):
+            poly = balanced(z, f.start())
+            fills.append((re.search(r'\(layer "([^"]+)"\)', poly).group(1), points(poly)))
+    out, areas = set(), 0
+    for m in re.finditer(r'\n\t\(footprint "[^"]*ESP32-[^"]*"', text):
+        f = balanced(text, m.start() + 2)
+        ref = re.search(r'\(property "Reference" "([^"]*)"', f).group(1)
+        for z in re.finditer(r"\(zone\b", f):
+            keep = balanced(f, z.start())
+            if "(copperpour not_allowed)" not in keep:
+                continue
+            areas += 1
+            xs, ys = zip(*points(keep))
+            x = min(xs) + 0.5
+            while x < max(xs):
+                y = min(ys) + 0.5
+                while y < max(ys) - 0.25:
+                    if inside(x, y, points(keep)):
+                        out |= {f"{ref} {layer}" for layer, poly in fills if inside(x, y, poly)}
+                    y += 1
+                x += 1
+    if not areas and re.search(r'\n\t\(footprint "[^"]*ESP32-[^"]*(WROOM|MINI)', text):
+        out.add("no antenna keep-out found")
+    return sorted(out)
+
+
 def main(variant):
     v = Path(variant)
     pcb = next((v / "kicad").glob("*.kicad_pcb"))
@@ -64,6 +108,7 @@ def main(variant):
     errors = [x for x in drc["violations"] if x["severity"] == "error"]
     items = [("ERC errors", len(erc)), ("DRC errors", len(errors)),
              ("parts outside the board outline", len(outside_outline(pcb))),
+             ("copper layers under an antenna", len(copper_under_antenna(pcb))),
              ("unrouted connections", len(drc["unconnected_items"])),
              ("schematic/board mismatches", len(drc.get("schematic_parity", [])))]
     for name, n in items:
