@@ -7529,7 +7529,7 @@
 				)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "3k"
 			(at 182.88 39.37 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7572,7 +7572,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25804"
+		(property "LCSC" "C4211"
 			(at 180.34 39.37 0)
 			(effects
 				(font
@@ -8194,7 +8194,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2286"
+		(property "LCSC" "C12624"
 			(at 175.26 95.25 0)
 			(effects
 				(font
@@ -10004,7 +10004,7 @@
 		)
 		(uuid "78b515eb-0869-4a5a-a9b6-aa51da5a85b9")
 	)
-	(label "CHG_LED"
+	(label "CHG_N"
 		(at 143.51 95.25 180)
 		(effects
 			(font
@@ -10014,7 +10014,7 @@
 		)
 		(uuid "cb762a75-55e5-499a-bf54-1274fcd12b2f")
 	)
-	(label "CHG_N"
+	(label "CHG_LED"
 		(at 156.21 95.25 0)
 		(effects
 			(font
@@ -10044,7 +10044,7 @@
 		)
 		(uuid "929b86c5-6cd1-4436-966a-5d5793033b24")
 	)
-	(label "PG_LED"
+	(label "PGOOD_N"
 		(at 168.91 95.25 180)
 		(effects
 			(font
@@ -10054,7 +10054,7 @@
 		)
 		(uuid "977a02c5-eb60-42f9-9c27-b8b1527508c0")
 	)
-	(label "PGOOD_N"
+	(label "PG_LED"
 		(at 181.61 95.25 0)
 		(effects
 			(font
@@ -17806,7 +17806,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5"
+		(property "Footprint" "arclet:SH-TF-01A"
 			(at 189.23 287.02 0)
 			(hide yes)
 			(show_name no)
@@ -17817,7 +17817,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/693072010801.pdf"
+		(property "Datasheet" ""
 			(at 160.02 279.4 0)
 			(hide yes)
 			(show_name no)
